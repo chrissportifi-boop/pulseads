@@ -27,7 +27,6 @@
 /* Modo de alto contraste de Windows */
 @media (forced-colors: active) {
   .btn, .frame, .video-media { border: 1px solid CanvasText; }
-  .arches-dot { fill: CanvasText; }
   .brand { forced-color-adjust: none; background: #0E0D0C; padding-inline: .4rem; } /* el logo claro siempre sobre fondo oscuro */
   .field input, .field textarea { border: 1px solid CanvasText; }
 }
@@ -65,14 +64,7 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Texto gigante horizontal sobre los arcos */
-.arches { position: relative; }
-.marquee { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); overflow: hidden; pointer-events: none; }
-.marquee-track {
-  display: flex; align-items: center; gap: 0.35em; width: max-content;
-  font-family: var(--font-display); font-weight: 800; font-size: clamp(2.5rem, 1rem + 7vw, 7.5rem); letter-spacing: -0.035em; line-height: 1.1;
-  color: var(--text); white-space: nowrap; will-change: transform;
-}
+/* Punto rojo entre palabras de la franja gigante */
 .marquee-dot { width: .16em; height: .16em; border-radius: 50%; background: var(--coral); flex: none; }
 
 @media (prefers-reduced-motion: no-preference) {

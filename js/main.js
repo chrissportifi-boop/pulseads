@@ -498,50 +498,52 @@
       list.appendChild(card);
       observeReveal(card);
     });
-
-    // Carrusel en móvil: los vídeos se pasan con el dedo o con las flechas
-    var nav = document.querySelector('.videos-nav');
-    var tarjetas = list.children;
-    if (nav && tarjetas.length > 1) {
-      var carrusel = window.matchMedia('(max-width: 55.99rem)');
-      var suave = window.matchMedia('(prefers-reduced-motion: no-preference)');
-      var ahora = nav.querySelector('.videos-now');
-      var botones = nav.querySelectorAll('.videos-btn');
-      var actual = 0;
-      nav.querySelector('.videos-total').textContent = tarjetas.length;
-      var indice = function () {
-        var paso = tarjetas[1].offsetLeft - tarjetas[0].offsetLeft;
-        return paso ? Math.max(0, Math.min(tarjetas.length - 1, Math.round(list.scrollLeft / paso))) : 0;
-      };
-      var pintar = function () {
-        var i = indice();
-        if (i !== actual) {
-          // El vídeo que sale de la pantalla se pausa
-          var v = tarjetas[actual].querySelector('video');
-          if (v && !v.paused) v.pause();
-          actual = i;
-        }
-        ahora.textContent = i + 1;
-        botones[0].disabled = i === 0;
-        botones[1].disabled = i === tarjetas.length - 1;
-      };
-      botones.forEach(function (b) {
-        b.addEventListener('click', function () {
-          var i = Math.max(0, Math.min(tarjetas.length - 1, indice() + Number(b.getAttribute('data-dir'))));
-          list.scrollTo({ left: tarjetas[i].offsetLeft - tarjetas[0].offsetLeft, behavior: suave.matches ? 'smooth' : 'auto' });
-        });
-      });
-      var esperando = false;
-      list.addEventListener('scroll', function () {
-        if (esperando) return;
-        esperando = true;
-        requestAnimationFrame(function () { esperando = false; pintar(); });
-      }, { passive: true });
-      var modo = function () { nav.hidden = !carrusel.matches; pintar(); };
-      if (carrusel.addEventListener) carrusel.addEventListener('change', modo);
-      modo();
-    }
   }
+
+  /* ---------- 2b. Carruseles en móvil (vídeos y packs) ----------
+     Se pasan con el dedo o con las flechas; en ordenador las flechas se ocultan. */
+  var carrusel = window.matchMedia('(max-width: 55.99rem)');
+  var suave = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  document.querySelectorAll('.carrusel-nav[data-para]').forEach(function (nav) {
+    var lista = document.getElementById(nav.getAttribute('data-para'));
+    var tarjetas = lista ? lista.children : [];
+    if (tarjetas.length < 2) return;
+    var ahora = nav.querySelector('.carrusel-now');
+    var botones = nav.querySelectorAll('.carrusel-btn');
+    var actual = 0;
+    nav.querySelector('.carrusel-total').textContent = tarjetas.length;
+    var indice = function () {
+      var paso = tarjetas[1].offsetLeft - tarjetas[0].offsetLeft;
+      return paso ? Math.max(0, Math.min(tarjetas.length - 1, Math.round(lista.scrollLeft / paso))) : 0;
+    };
+    var pintar = function () {
+      var i = indice();
+      if (i !== actual) {
+        // El vídeo que sale de la pantalla se pausa
+        var v = tarjetas[actual].querySelector('video');
+        if (v && !v.paused) v.pause();
+        actual = i;
+      }
+      ahora.textContent = i + 1;
+      botones[0].disabled = i === 0;
+      botones[1].disabled = i === tarjetas.length - 1;
+    };
+    botones.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var i = Math.max(0, Math.min(tarjetas.length - 1, indice() + Number(b.getAttribute('data-dir'))));
+        lista.scrollTo({ left: tarjetas[i].offsetLeft - tarjetas[0].offsetLeft, behavior: suave.matches ? 'smooth' : 'auto' });
+      });
+    });
+    var esperando = false;
+    lista.addEventListener('scroll', function () {
+      if (esperando) return;
+      esperando = true;
+      requestAnimationFrame(function () { esperando = false; pintar(); });
+    }, { passive: true });
+    var modo = function () { nav.hidden = !carrusel.matches; pintar(); };
+    if (carrusel.addEventListener) carrusel.addEventListener('change', modo);
+    modo();
+  });
 
   /* ---------- 3. Formulario de contacto con validación accesible ---------- */
   var form = document.getElementById('form-contacto');

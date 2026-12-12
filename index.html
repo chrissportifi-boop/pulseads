@@ -34,10 +34,10 @@
   <link rel="preload" href="fonts/bricolage-grotesque-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-300.woff2" as="font" type="font/woff2" crossorigin>
   <!-- ?v= lo actualiza solo «npm run version» (carpeta tools): evita que el navegador use archivos antiguos -->
-  <link rel="stylesheet" href="css/base.css?v=dadef245f9">
-  <link rel="stylesheet" href="css/secciones.css?v=dadef245f9">
-  <link rel="stylesheet" href="css/portada.css?v=dadef245f9">
-  <link rel="stylesheet" href="css/animaciones.css?v=dadef245f9">
+  <link rel="stylesheet" href="css/base.css?v=cad8ce0348">
+  <link rel="stylesheet" href="css/secciones.css?v=cad8ce0348">
+  <link rel="stylesheet" href="css/portada.css?v=cad8ce0348">
+  <link rel="stylesheet" href="css/animaciones.css?v=cad8ce0348">
 
   <!-- Marca que hay JavaScript para activar menú móvil y animaciones (sin JS todo sigue visible) -->
   <script>
@@ -198,21 +198,6 @@
           </div>
         </div>
 
-        <!-- Composición decorativa: arcos que evocan las ondas del logo -->
-        <div class="arches reveal-clip" aria-hidden="true">
-          <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" focusable="false">
-            <g class="arches-lines">
-              <path d="M140 420a260 260 0 0 1 520 0"/>
-              <path d="M220 420a180 180 0 0 1 360 0"/>
-              <path d="M300 420a100 100 0 0 1 200 0"/>
-              <path d="M700 420a200 200 0 0 1 400 0"/>
-              <path d="M770 420a130 130 0 0 1 260 0"/>
-            </g>
-            <circle class="arches-dot" cx="400" cy="420" r="44"/>
-          </svg>
-          <!-- Texto gigante que se desplaza en horizontal al hacer scroll (no se mueve solo) -->
-          <div class="marquee"><div class="marquee-track"><span>Vídeo con IA</span><span class="marquee-dot"></span><span>Anuncios para locales</span><span class="marquee-dot"></span><span>Vídeo con IA</span><span class="marquee-dot"></span><span>Anuncios para locales</span><span class="marquee-dot"></span><span>Vídeo con IA</span><span class="marquee-dot"></span><span>Anuncios para locales</span><span class="marquee-dot"></span><span>Vídeo con IA</span><span class="marquee-dot"></span><span>Anuncios para locales</span><span class="marquee-dot"></span></div></div>
-        </div>
       </div>
     </section>
 
@@ -229,10 +214,10 @@
           <!-- js/main.js rellena esta lista con los vídeos de data/videos.js -->
         </ul>
         <!-- Flechas del carrusel (solo en móvil; las activa js/main.js) -->
-        <div class="videos-nav" hidden>
-          <button type="button" class="videos-btn" data-dir="-1" aria-label="Vídeo anterior">←</button>
-          <p class="videos-count"><span class="videos-now">1</span> / <span class="videos-total">4</span></p>
-          <button type="button" class="videos-btn" data-dir="1" aria-label="Vídeo siguiente">→</button>
+        <div class="carrusel-nav" data-para="lista-videos" hidden>
+          <button type="button" class="carrusel-btn" data-dir="-1" aria-label="Vídeo anterior">←</button>
+          <p class="carrusel-count"><span class="carrusel-now">1</span> / <span class="carrusel-total">4</span></p>
+          <button type="button" class="carrusel-btn" data-dir="1" aria-label="Vídeo siguiente">→</button>
         </div>
         <!-- Sin JavaScript: versión básica del trabajo destacado (si cambiáis el vídeo, actualizadlo también aquí) -->
         <noscript>
@@ -270,12 +255,15 @@
             <div class="service-body">
               <h3>Vídeos promocionales</h3>
               <p>Un vídeo corto que presenta tu local, tus productos o tu forma de trabajar, listo para publicar.</p>
-              <ul class="ticks">
-                <li>Guion y concepto a medida</li>
-                <li>Imagen y montaje con IA</li>
-                <li>Texto en pantalla y música con licencia</li>
-                <li>Subtítulos incluidos</li>
+              <details class="service-more">
+                <summary>Qué incluye</summary>
+                <ul class="ticks">
+                  <li>Guion y concepto a medida</li>
+                  <li>Imagen y montaje con IA</li>
+                  <li>Texto en pantalla y música con licencia</li>
+                  <li>Subtítulos incluidos</li>
               </ul>
+              </details>
             </div>
             <div class="frame frame-16x9 reveal-clip" data-speed="-0.05" aria-hidden="true">
               <div class="mock mock-wide">
@@ -292,12 +280,15 @@
             <div class="service-body">
               <h3>Campañas para redes sociales</h3>
               <p>Una serie de vídeos con un estilo común para que tu marca se reconozca en cada publicación.</p>
-              <ul class="ticks">
-                <li>Formatos vertical, cuadrado y horizontal</li>
-                <li>Adaptados a Instagram, TikTok y WhatsApp</li>
-                <li>Imagen coherente en todas las piezas</li>
-                <li>Propuesta de calendario de publicación</li>
+              <details class="service-more">
+                <summary>Qué incluye</summary>
+                <ul class="ticks">
+                  <li>Formatos vertical, cuadrado y horizontal</li>
+                  <li>Adaptados a Instagram, TikTok y WhatsApp</li>
+                  <li>Imagen coherente en todas las piezas</li>
+                  <li>Propuesta de calendario de publicación</li>
               </ul>
+              </details>
             </div>
             <div class="frame frame-9x16 reveal-clip" data-speed="-0.08" aria-hidden="true">
               <div class="mock mock-story">
@@ -314,12 +305,15 @@
             <div class="service-body">
               <h3>Anuncios para ofertas y eventos</h3>
               <p>Piezas ágiles para dar a conocer algo con fecha: una promoción, un menú especial o una inauguración.</p>
-              <ul class="ticks">
-                <li>Promociones y menús especiales</li>
-                <li>Inauguraciones y fechas señaladas</li>
-                <li>Versión para la pantalla de tu local</li>
-                <li>Pensados para campañas con fecha límite</li>
+              <details class="service-more">
+                <summary>Qué incluye</summary>
+                <ul class="ticks">
+                  <li>Promociones y menús especiales</li>
+                  <li>Inauguraciones y fechas señaladas</li>
+                  <li>Versión para la pantalla de tu local</li>
+                  <li>Pensados para campañas con fecha límite</li>
               </ul>
+              </details>
             </div>
             <div class="frame frame-1x1 reveal-clip" data-speed="-0.05" aria-hidden="true">
               <div class="mock mock-square">
@@ -335,12 +329,15 @@
             <div class="service-body">
               <h3>Packs para locales</h3>
               <p>Varios vídeos pensados juntos para cubrir un mes o una temporada, adaptados a tu negocio.</p>
-              <ul class="ticks">
-                <li>Planificación de las piezas en conjunto</li>
-                <li>Cobertura de un mes o una temporada</li>
-                <li>Todos los formatos que necesites</li>
-                <li>Presupuesto a medida</li>
+              <details class="service-more">
+                <summary>Qué incluye</summary>
+                <ul class="ticks">
+                  <li>Planificación de las piezas en conjunto</li>
+                  <li>Cobertura de un mes o una temporada</li>
+                  <li>Todos los formatos que necesites</li>
+                  <li>Presupuesto a medida</li>
               </ul>
+              </details>
             </div>
             <div class="frame frame-pack reveal-clip" data-speed="-0.06" aria-hidden="true">
               <div class="mock-pack">
@@ -423,7 +420,7 @@
           </div>
         </div>
 
-        <ul class="plans">
+        <ul class="plans" id="lista-packs">
           <li class="plan reveal plan-destacado">
             <p class="plan-marca">Recomendado para empezar</p>
             <h3>Redes</h3>
@@ -447,6 +444,12 @@
             <a class="btn btn-solid btn-arrow" href="#contacto" data-interes="Pack Mensual">Quiero el pack Mensual</a>
           </li>
         </ul>
+        <!-- Flechas del carrusel de packs (solo en móvil) -->
+        <div class="carrusel-nav" data-para="lista-packs" hidden>
+          <button type="button" class="carrusel-btn" data-dir="-1" aria-label="Pack anterior">←</button>
+          <p class="carrusel-count"><span class="carrusel-now">1</span> / <span class="carrusel-total">3</span></p>
+          <button type="button" class="carrusel-btn" data-dir="1" aria-label="Pack siguiente">→</button>
+        </div>
 
         <div class="lanzamiento reveal">
           <span class="sticker" aria-hidden="true">−30&nbsp;%</span>
@@ -702,7 +705,7 @@
   </aside>
 
   <!-- Datos de los vídeos y lógica de la página (defer: no bloquean la carga) -->
-  <script src="data/videos.js?v=dadef245f9" defer></script>
-  <script src="js/main.js?v=dadef245f9" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="data/videos.js?v=cad8ce0348" defer></script>
+  <script src="js/main.js?v=cad8ce0348" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
