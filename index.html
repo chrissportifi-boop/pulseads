@@ -34,10 +34,10 @@
   <link rel="preload" href="fonts/bricolage-grotesque-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
   <!-- ?v= lo actualiza solo «npm run version» (carpeta tools): evita que el navegador use archivos antiguos -->
-  <link rel="stylesheet" href="css/base.css?v=14861d14ac">
-  <link rel="stylesheet" href="css/secciones.css?v=14861d14ac">
-  <link rel="stylesheet" href="css/portada.css?v=14861d14ac">
-  <link rel="stylesheet" href="css/animaciones.css?v=14861d14ac">
+  <link rel="stylesheet" href="css/base.css?v=cfb28862eb">
+  <link rel="stylesheet" href="css/secciones.css?v=cfb28862eb">
+  <link rel="stylesheet" href="css/portada.css?v=cfb28862eb">
+  <link rel="stylesheet" href="css/animaciones.css?v=cfb28862eb">
 
   <!-- Marca que hay JavaScript para activar menú móvil y animaciones (sin JS todo sigue visible) -->
   <script>
@@ -468,7 +468,7 @@
           </li>
           <li class="plan reveal">
             <h3>Mensual</h3>
-            <p class="plan-precio"><span>Desde</span> 249&nbsp;€<span> al mes</span></p>
+            <p class="plan-precio"><span>Desde</span> 249&nbsp;€ <span>al&nbsp;mes</span></p>
             <p class="plan-desc">Para publicar de forma constante.</p>
             <ul class="ticks"><li>8 vídeos al mes de hasta 30 segundos</li><li>Todos los formatos</li><li>Propuesta de calendario de publicación</li><li>2 rondas de cambios por vídeo · sin permanencia</li></ul>
             <a class="btn btn-solid btn-arrow" href="#contacto" data-interes="Pack Mensual">Quiero el pack Mensual</a>
@@ -506,7 +506,7 @@
             <span class="sticker" id="montar-ahorro">Ahorras 29&nbsp;€</span>
             <div role="status">
               <p class="montar-nombre" id="montar-nombre">Local completo: web + pack Redes</p>
-              <p class="plan-precio"><span>Desde</span> <b id="montar-precio">269&nbsp;€</b><span id="montar-extra"></span></p>
+              <p class="plan-precio"><span>Desde</span> <b id="montar-precio">269&nbsp;€</b> <span id="montar-extra"></span></p>
               <p class="plan-desc" id="montar-detalle">Por separado, desde 298&nbsp;€. No se acumula con la oferta de lanzamiento.</p>
             </div>
             <a class="btn btn-light btn-arrow" id="montar-pedir" href="#contacto" data-interes="Local completo">Quiero Local completo</a>
@@ -680,7 +680,7 @@
         -->
         <form class="contact-form reveal" id="form-contacto" name="contacto" action="https://formspree.io/f/xljbbava" method="POST" novalidate>
           <!-- Asunto del correo cuando se envía sin JavaScript ({{ local }} lo rellena Formspree) -->
-          <input type="hidden" name="subject" value="PulseAds · {{ interes }}: {{ local }}">
+          <input type="hidden" name="subject" value="PulseAds · {{ tipo }}: {{ local }}">
           <!-- Trampa antispam (_gotcha): oculta del todo (hidden), sin texto y fuera del orden de tabulación.
                Las personas no la ven; si un robot la rellena, Formspree descarta el mensaje. -->
           <div hidden><input name="_gotcha" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
@@ -807,7 +807,7 @@
   </aside>
 
   <!-- Datos de los vídeos y lógica de la página (defer: no bloquean la carga) -->
-  <script src="data/videos.js?v=14861d14ac" defer></script>
-  <script src="js/main.js?v=14861d14ac" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="data/videos.js?v=cfb28862eb" defer></script>
+  <script src="js/main.js?v=cfb28862eb" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

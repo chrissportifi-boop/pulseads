@@ -466,8 +466,9 @@ main > .section.section-tight-top { position: relative; }
 .plan-marca { margin: 0 0 1rem; padding: .15rem .7rem; border-radius: 999px; background: var(--coral); color: #111111; font-size: var(--step--1); font-weight: 600; }
 .plan h3 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; letter-spacing: -.02em; }
 .plan-precio { margin: 1rem 0 .25rem; font-family: var(--font-display); font-weight: 800; font-size: clamp(3.25rem, 2.4rem + 2.4vw, 4.75rem); line-height: 1; letter-spacing: -.035em; }
+@media (min-width: 56rem) and (max-width: 79rem) { .plans .plan-precio { font-size: clamp(2.2rem, -1.4rem + 6.6vw, 3.4rem); } }
 .plan-precio span { font-family: var(--font-body); }
-.plan-precio span { font-size: var(--step--1); font-weight: 400; letter-spacing: 0; color: var(--muted); }
+.plan-precio span { display: inline-block; font-size: var(--step--1); font-weight: 400; letter-spacing: 0; color: var(--muted); }
 .plan-desc { color: var(--muted); }
 .plan .ticks { margin: .5rem 0 2rem; flex: 1; align-content: start; }
 .plan .btn { width: 100%; }
@@ -727,7 +728,7 @@ main > .section.section-tight-top { position: relative; }
 @media (max-width: 47.99rem) { .opciones { gap: .45rem; } .opciones span { padding-inline: .85rem; } }
 
 /* ---------- Monta tu pack (en Precios) ---------- */
-.montar { position: relative; display: grid; gap: 1.75rem 3rem; margin-top: 1rem; padding: clamp(1.4rem, 3vw, 2.25rem); border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 2px var(--coral); }
+.montar { position: relative; display: grid; gap: 1.75rem 3rem; margin-top: 1.75rem; padding: clamp(1.4rem, 3vw, 2.25rem); border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 2px var(--coral); }
 .montar h3 { margin: 0 0 .5rem; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.1rem); letter-spacing: -.025em; }
 .montar .plan-desc { margin: 0; }
 .montar-opciones { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
@@ -741,7 +742,7 @@ main > .section.section-tight-top { position: relative; }
 @media (min-width: 56rem) {
   .montar { grid-template-columns: 1fr 1fr; }
   .montar-resultado { padding: 0 0 0 3rem; border-top: 0; border-left: 1px solid var(--line); }
-  .montar-resultado [role="status"] { min-height: 9.5rem; }
+  .montar-resultado [role="status"] { min-height: 11rem; align-content: start; }
 }
 
 /* ---------- Ideas con pestañas ---------- */

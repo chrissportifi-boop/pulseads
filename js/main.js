@@ -309,8 +309,10 @@
   // Los botones de la página dejan elegida su opción en el formulario, que también se puede
   // cambiar a mano con «¿Qué necesitas?». Un pack concreto se recuerda en un aviso.
   var campoInteres = document.getElementById('interes');
+  var yaElegido = false;
   function elegirInteres(valor) {
     if (!campoInteres) return;
+    yaElegido = true;
     // Un pack concreto: «Pack …» (solo vídeos) o una combinación de web y vídeos («Monta tu pack»)
     var esPack = ['Demo gratis', 'Web', 'Vídeo y web'].indexOf(valor) < 0;
     var tipo = !esPack ? valor : /^Pack /.test(valor) ? 'Demo gratis' : 'Vídeo y web';
@@ -351,12 +353,12 @@
       if (que === 'web') {
         r = ['Pack Web', euros(web), '', 'Pago único, con el dominio y el alojamiento del primer año.', 'Web', 'Quiero mi web'];
       } else if (que === 'video') {
-        r = ['Pack ' + nombre, euros(pack.precio), nombre === 'Mensual' ? ' al mes' : '', pack.detalle, 'Pack ' + nombre, 'Quiero el pack ' + nombre];
+        r = ['Pack ' + nombre, euros(pack.precio), nombre === 'Mensual' ? 'al\u00a0mes' : '', pack.detalle, 'Pack ' + nombre, 'Quiero el pack ' + nombre];
       } else if (nombre === 'Redes') {
         ahorro = web + pack.precio - precio('completo');
         r = ['Local completo: web + pack Redes', euros(precio('completo')), '', 'Por separado, desde ' + euros(web + pack.precio) + '. No se acumula con la oferta de lanzamiento.', 'Local completo', 'Quiero Local completo'];
       } else if (nombre === 'Mensual') {
-        r = ['Web + pack Mensual', euros(web), ' y ' + euros(pack.precio) + ' al mes', 'La web se paga una vez; los 8 vídeos, cada mes y sin permanencia.', 'Web + pack Mensual', 'Quiero web y pack Mensual'];
+        r = ['Web + pack Mensual', euros(web), 'y ' + euros(pack.precio) + ' al\u00a0mes', 'La web se paga una vez; los 8 vídeos, cada mes y sin permanencia.', 'Web + pack Mensual', 'Quiero web y pack Mensual'];
       } else {
         r = ['Web + pack Básico', euros(web + pack.precio), '', 'La web, con dominio y alojamiento del primer año, y 1 vídeo.', 'Web + pack Básico', 'Quiero web y pack Básico'];
       }
@@ -371,6 +373,13 @@
     montar.addEventListener('change', pintarPack);
     pintarPack();
   }
+  // Al volver atrás, el navegador puede reponer los botones marcados sin avisar: se recalcula todo
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) return;
+    if (montar) pintarPack();
+    var tipo = document.querySelector('input[name="tipo"]:checked');
+    if (tipo && !yaElegido) elegirInteres(tipo.value);
+  });
 
   /* ---------- 0c3. Ideas por tipo de local: pestañas (flechas, Inicio y Fin con el teclado) ---------- */
   var tablist = document.querySelector('.ideas-tabs');
