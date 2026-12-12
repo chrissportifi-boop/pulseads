@@ -36,6 +36,9 @@ async function pagina(b, { w = 1440, h = 900, tema = 'light', mov = 'reduce', in
   const alDia = vs.length === 12 && vs.every((x) => x === v);
   res('Versión ?v= al día', alDia, alDia ? '' : 'ejecuta: npm run version');
 
+  const seo = require('./datos-seo.js').alDia(fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8'));
+  res('Datos para Google al día', seo, seo ? '' : 'ejecuta: npm run seo');
+
   const srv = await servidor(), b = await navegador(), errores = [];
   const vigilar = (p) => {
     p.on('pageerror', (e) => errores.push(e.message));
@@ -177,7 +180,7 @@ async function pagina(b, { w = 1440, h = 900, tema = 'light', mov = 'reduce', in
   await p.goto(srv.url, { waitUntil: 'networkidle0' });
   const sinFoco = [];
   let pasos = 0;
-  for (; pasos < 90; pasos++) {
+  for (; pasos < 140; pasos++) {
     await p.keyboard.press('Tab');
     const f = await p.evaluate(() => {
       const e = document.activeElement;
@@ -196,6 +199,38 @@ async function pagina(b, { w = 1440, h = 900, tema = 'light', mov = 'reduce', in
 
   res('Sin errores de consola ni archivos rotos', !errores.length, [...new Set(errores)].slice(0, 5).join(' | '));
   await b.close();
+
+  // 5b. «Monta tu pack» lleva la elección al formulario, pestañas de Ideas y precios iguales en todas partes
+  {
+    const b2 = await navegador(), q = await pagina(b2, { w: 1280, h: 800 });
+    await q.goto(srv.url, { waitUntil: 'networkidle0' });
+    const pack = await q.evaluate(() => {
+      const fallos = [], $ = (s) => document.querySelector(s), tx = (s) => $(s).textContent.replace(/\s+/g, ' ').trim();
+      const casos = [['video', 'Básico', '49 €', 'Pack Básico', 'Demo gratis'], ['video', 'Redes', '149 €', 'Pack Redes', 'Demo gratis'], ['video', 'Mensual', '249 € al mes', 'Pack Mensual', 'Demo gratis'], ['web', 'Redes', '149 €', 'Web', 'Web'],
+        ['ambos', 'Básico', '198 €', 'Web + pack Básico', 'Vídeo y web'], ['ambos', 'Mensual', '149 € y 249 € al mes', 'Web + pack Mensual', 'Vídeo y web'], ['ambos', 'Redes', '269 €', 'Local completo (web + pack Redes)', 'Vídeo y web']];
+      casos.forEach(([que, n, precio, interes, tipo]) => {
+        $('input[name="montar-pack"][value="' + n + '"]').click(); $('input[name="montar-que"][value="' + que + '"]').click();
+        $('#montar-pedir').click();
+        const r = [tx('#montar-precio') + (tx('#montar-extra') ? ' ' + tx('#montar-extra') : ''), $('#interes').value, $('input[name="tipo"]:checked').value];
+        if (r[0] !== precio || r[1] !== interes || r[2] !== tipo) fallos.push(que + '/' + n + ': ' + r.join(' · '));
+      });
+      const m = $('#monta-tu-pack').dataset, html = document.body.textContent.replace(/\s+/g, ' ');
+      const tarjetas = [...document.querySelectorAll('#lista-packs .plan-precio, .web-pack .plan-precio')].map((n) => n.textContent.replace(/\D/g, '')).sort().join();
+      if (tarjetas !== [m.basico, m.redes, m.mensual, m.web].sort().join()) fallos.push('tarjetas ' + tarjetas);
+      ['Básico desde ' + m.basico, 'Redes desde ' + m.redes, 'Mensual desde ' + m.mensual, 'desde ' + m.completo + ' €, en lugar de ' + (+m.web + +m.redes)].forEach((s) => { if (!html.includes(s)) fallos.push('falta en preguntas: ' + s); });
+      return { fallos, m: { ...m } };
+    });
+    const cond = fs.readFileSync(path.join(RAIZ, 'condiciones.html'), 'utf8');
+    [['Básico', 'basico'], ['Redes', 'redes'], ['Mensual', 'mensual'], ['Web', 'web'], ['Local completo', 'completo']].forEach(([n, k]) => { if (!new RegExp('<td>' + n + '</td>.*Desde ' + pack.m[k] + ' €').test(cond)) pack.fallos.push('condiciones: ' + n); });
+    res('Monta tu pack y precios iguales', !pack.fallos.length, pack.fallos.join(' | '));
+    await q.focus('#tab-bar');
+    const pest = [];
+    for (const t of ['ArrowRight', 'End', 'ArrowRight', 'ArrowLeft', 'Home']) { await q.keyboard.press(t); pest.push(await q.evaluate(() => document.activeElement.id.slice(4) + ':' + [...document.querySelectorAll('.ideas-panel:not([hidden])')].map((n) => n.id.slice(6)).join())); }
+    res('Pestañas de Ideas con teclado', pest.join(' ') === 'peluqueria:peluqueria tienda:tienda bar:bar tienda:tienda bar:bar', pest.join(' '));
+    const ojo = await q.evaluate(() => ({ wa: [...document.querySelectorAll('[data-whatsapp]')].filter((a) => !/^https:\/\/wa\.me\/\d{11}\?text=/.test(a.href) || a.hidden).length, trampa: document.querySelector('[name="_gotcha"]').getClientRects().length }));
+    res('WhatsApp visible y trampa antispam oculta', !ojo.wa && !ojo.trampa, JSON.stringify(ojo));
+    await b2.close();
+  }
 
   // 6. Lighthouse (solo con --completo)
   if (process.argv.includes('--completo')) {

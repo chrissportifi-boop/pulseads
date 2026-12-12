@@ -65,7 +65,6 @@
 }
 
 /* Punto rojo entre palabras de la franja gigante */
-.marquee-dot { width: .16em; height: .16em; border-radius: 50%; background: var(--coral); flex: none; }
 
 @media (prefers-reduced-motion: no-preference) {
   /* Nombre de la portada: letra a letra */
@@ -101,8 +100,8 @@
   .reveal-on .step.is-visible::before { width: 100%; }
 
   /* Micro-interacciones */
-  .sector h3 { transition: transform .5s cubic-bezier(.2, .7, .2, 1), color .3s; }
-  @media (hover: hover) { .sector:hover h3 { transform: translateX(.6rem); color: var(--accent-text); } }
+  .sector h4 { transition: transform .5s cubic-bezier(.2, .7, .2, 1), color .3s; }
+  @media (hover: hover) { .sector:hover h4 { transform: translateX(.6rem); color: var(--accent-text); } }
   .service-num { transition: color .3s; }
   @media (hover: hover) { .service:hover .service-num { color: var(--coral); } }
   .frame { transition: background-position 1.4s cubic-bezier(.2, .7, .2, 1); background-position: 0 0, 0 0; }

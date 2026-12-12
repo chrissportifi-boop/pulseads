@@ -146,7 +146,7 @@
   display: grid; gap: .2rem; align-content: start;
   padding: .9rem 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
 }
-.sector h3 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.05rem, .95rem + .5vw, 1.35rem); letter-spacing: -0.015em; }
+.sector h4 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.05rem, .95rem + .5vw, 1.35rem); letter-spacing: -0.015em; }
 .sector p { margin: 0; color: var(--muted); font-size: var(--step--1); line-height: 1.4; }
 @media (min-width: 48rem) { .sectors { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; } .sector { padding: 1.1rem 1.25rem; } }
 
@@ -362,16 +362,6 @@
 .mock-mini:nth-child(3) { background: linear-gradient(180deg, #F25A3C, #8d2413); }
 .mock-mini:nth-child(4) { background: linear-gradient(180deg, #2b2622, #100e0c); }
 .mock-mini b { font-weight: 600; }
-
-/* ---------- Franja gigante en la zona oscura ---------- */
-.band { overflow: hidden; padding-top: clamp(2.5rem, 5vw, 4rem); }
-.band-track {
-  display: flex; align-items: center; gap: .35em; width: max-content;
-  font-family: var(--font-display); font-weight: 800; font-size: clamp(3.25rem, 1rem + 9vw, 9.5rem); letter-spacing: -.035em; line-height: 1.05;
-  color: var(--text); white-space: nowrap; will-change: transform;
-  transform: translate3d(-20%, 0, 0);
-}
-.band-track .outline { color: transparent; -webkit-text-stroke: 1.5px var(--muted); }
 
 /* ---------- Detalles finos ---------- */
 /* Línea roja que crece en el campo activo */
@@ -722,9 +712,6 @@ main > .section.section-tight-top { position: relative; }
 .web-pack-mas h4 { margin: 0 0 .35rem; font-size: 1rem; font-weight: 600; }
 .web-pack-mas p { margin: 0 0 1.25rem; color: var(--muted); font-size: var(--step--1); } .web-pack-mas p:last-child { margin-bottom: 0; }
 @media (min-width: 64rem) { .web-pack { grid-template-columns: 1fr 1.25fr 1fr; } }
-/* En Precios, una sola línea que lleva a la sección */
-.web-tira { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 2rem; margin-top: 1rem; padding: 1.1rem clamp(1.4rem, 3vw, 2.25rem); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
-.web-tira p { margin: 0; }
 
 /* ---------- Formulario: ¿qué necesitas? ---------- */
 .opciones { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; padding: 0; border: 0; }
@@ -736,5 +723,42 @@ main > .section.section-tight-top { position: relative; }
 .opciones input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }
 #nosotros .statement { margin-bottom: 0; font-size: clamp(1.45rem, 1rem + 1.8vw, 2.5rem); }
 /* Ideas: el título encima del texto, también en ordenador */
-@media (min-width: 48rem) { .sector { display: block; } .sector::after { display: none; } .sector h3 { margin-bottom: .4rem; } .sector p { font-size: 1rem; } }
+@media (min-width: 48rem) { .sector { display: block; } .sector::after { display: none; } .sector h4 { margin-bottom: .4rem; } .sector p { font-size: 1rem; } }
 @media (max-width: 47.99rem) { .opciones { gap: .45rem; } .opciones span { padding-inline: .85rem; } }
+
+/* ---------- Monta tu pack (en Precios) ---------- */
+.montar { position: relative; display: grid; gap: 1.75rem 3rem; margin-top: 1rem; padding: clamp(1.4rem, 3vw, 2.25rem); border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 2px var(--coral); }
+.montar h3 { margin: 0 0 .5rem; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.1rem); letter-spacing: -.025em; }
+.montar .plan-desc { margin: 0; }
+.montar-opciones { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
+.montar [hidden] { display: none; }
+.montar-resultado { display: grid; justify-items: start; align-content: start; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.montar-resultado [role="status"] { display: grid; }
+.montar-nombre { margin: 0; font-weight: 600; }
+.montar-resultado .plan-precio { margin: .6rem 0 .5rem; }
+.montar-resultado .plan-precio b { font-weight: inherit; }
+.montar .sticker { position: absolute; top: -.9rem; right: clamp(1rem, 4vw, 2.5rem); font-size: 1.05rem; transform: rotate(4deg); }
+@media (min-width: 56rem) {
+  .montar { grid-template-columns: 1fr 1fr; }
+  .montar-resultado { padding: 0 0 0 3rem; border-top: 0; border-left: 1px solid var(--line); }
+  .montar-resultado [role="status"] { min-height: 9.5rem; }
+}
+
+/* ---------- Ideas con pestañas ---------- */
+.ideas-tabs { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.25rem; }
+.ideas-tabs[hidden] { display: none; }
+.ideas-tabs button { min-height: 2.75rem; padding: .3rem 1.2rem; border: 1px solid var(--field); border-radius: 999px; background: none; color: inherit; font: inherit; cursor: pointer; transition: background .2s, color .2s; }
+.ideas-tabs button[aria-selected="true"] { background: var(--cream); border-color: var(--cream); color: #111111; font-weight: 600; }
+.ideas-tabs button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+@media (hover: hover) { .ideas-tabs button:not([aria-selected="true"]):hover { border-color: var(--text); } }
+@media (max-width: 47.99rem) { .ideas-tabs { gap: .45rem; } .ideas-tabs button { padding-inline: .85rem; } }
+.ideas-panel + .ideas-panel { margin-top: 2.5rem; }
+.ideas-panel h3 { margin: 0 0 1rem; font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; letter-spacing: -.02em; }
+.con-tabs .ideas-panel { margin-top: 0; }
+.con-tabs .ideas-panel h3 { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sector .sector-tipo { margin: 0 0 .35rem; color: var(--accent-text); font-size: var(--step--1); }
+.ideas-enlaces { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.75rem; margin: 1.25rem 0 0; }
+@media (max-width: 47.99rem) { .sectors { grid-template-columns: 1fr; } }
+
+/* Menú: «Ideas» y «Equipo» solo cuando caben en una línea */
+@media (min-width: 64rem) and (max-width: 77.99rem) { .nav-extra { display: none; } }

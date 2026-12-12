@@ -13,7 +13,7 @@
   // Si lo dejas vacío (''), el formulario abre el programa de correo del visitante (mailto).
   var FORMSPREE_ID = 'xljbbava';
   // WhatsApp: pon aquí el número con prefijo y sin espacios ni +, p. ej. '34600111222'.
-  // Mientras esté vacío, los botones de WhatsApp no se muestran.
+  // Si lo cambias, cambia también los enlaces wa.me de index.html. Si lo dejas vacío, los botones se esconden.
   var WHATSAPP_NUMERO = '34639721362';
   var WHATSAPP_TEXTO = 'Hola, me gustaría pedir una demo gratis de PulseAds para mi local.';
 
@@ -112,7 +112,6 @@
     // Efectos ligados al scroll (un único bucle con requestAnimationFrame)
     var header = document.querySelector('.site-header');
     var progress = document.querySelector('.scroll-progress');
-    var marquees = Array.prototype.slice.call(document.querySelectorAll('.marquee-track, .band-track'));
     var parallax = Array.prototype.slice.call(document.querySelectorAll('[data-speed]'));
     var lastY = window.scrollY, ticking = false;
 
@@ -137,16 +136,6 @@
         if (r.bottom < -200 || r.top > vh + 200) return;
         var offset = (r.top + r.height / 2 - vh / 2) * speed;
         el.style.setProperty('--py', offset.toFixed(1) + 'px');
-      });
-
-      // Texto gigante horizontal (data-direction="1" lo mueve en sentido contrario)
-      marquees.forEach(function (track) {
-        var mr = track.parentNode.getBoundingClientRect();
-        if (mr.bottom < 0 || mr.top > vh) return;
-        var p = (vh - mr.top) / (vh + mr.height);
-        var dir = track.getAttribute('data-direction') === '1';
-        var x = dir ? (-35 + p * 30) : (-p * 35);
-        track.style.transform = 'translate3d(' + x.toFixed(2) + '%,0,0)';
       });
 
       // Elementos que crecen hasta su tamaño al llegar al centro de la pantalla
@@ -313,26 +302,27 @@
       a.href = 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(a.getAttribute('data-whatsapp') || WHATSAPP_TEXTO);
       a.target = '_blank';
       a.rel = 'noopener';
-      a.hidden = false;
     });
-    document.documentElement.classList.add('has-wa');
+  } else {
+    document.querySelectorAll('[data-whatsapp]').forEach(function (a) { a.hidden = true; });
   }
   // Los botones de la página dejan elegida su opción en el formulario, que también se puede
   // cambiar a mano con «¿Qué necesitas?». Un pack concreto se recuerda en un aviso.
   var campoInteres = document.getElementById('interes');
   function elegirInteres(valor) {
     if (!campoInteres) return;
-    var esPack = /^Pack /.test(valor);
-    var tipo = esPack ? 'Demo gratis' : valor;
-    campoInteres.value = valor;
+    // Un pack concreto: «Pack …» (solo vídeos) o una combinación de web y vídeos («Monta tu pack»)
+    var esPack = ['Demo gratis', 'Web', 'Vídeo y web'].indexOf(valor) < 0;
+    var tipo = !esPack ? valor : /^Pack /.test(valor) ? 'Demo gratis' : 'Vídeo y web';
+    campoInteres.value = valor === 'Local completo' ? 'Local completo (web + pack Redes)' : valor;
     document.querySelectorAll('input[name="tipo"]').forEach(function (r) { r.checked = r.value === tipo; });
     var aviso = document.getElementById('form-interes');
     if (aviso) {
       aviso.hidden = !esPack;
-      aviso.textContent = esPack ? 'Nos pides el ' + valor + '. Te responderemos con un presupuesto cerrado.' : '';
+      aviso.textContent = esPack ? 'Has elegido: ' + campoInteres.value + '. Te responderemos con un presupuesto cerrado.' : '';
     }
     var enviar = document.querySelector('#form-contacto button[type="submit"]');
-    if (enviar) enviar.textContent = valor === 'Demo gratis' ? 'Pedir mi demo gratis' : esPack ? 'Pedir el ' + valor : valor === 'Web' ? 'Pedir mi web' : 'Pedir vídeo y web';
+    if (enviar) enviar.textContent = valor === 'Demo gratis' ? 'Pedir mi demo gratis' : /^Pack /.test(valor) ? 'Pedir el ' + valor : esPack ? 'Pedir ' + valor.replace('Web', 'web') : valor === 'Web' ? 'Pedir mi web' : 'Pedir vídeo y web';
   }
   document.addEventListener('click', function (e) {
     var enlace = e.target.closest && e.target.closest('[data-interes]');
@@ -341,6 +331,76 @@
   document.querySelectorAll('input[name="tipo"]').forEach(function (r) {
     r.addEventListener('change', function () { elegirInteres(r.value); });
   });
+
+  /* ---------- 0c2. Monta tu pack: enseña el precio de partida y lleva la elección al formulario ----------
+     Los precios salen de los atributos data- del bloque #monta-tu-pack (index.html). */
+  var montar = document.getElementById('monta-tu-pack');
+  if (montar) {
+    var euros = function (n) { return n + '\u00a0€'; };
+    var precio = function (k) { return +montar.getAttribute('data-' + k); };
+    var packs = {
+      'Básico': { precio: precio('basico'), detalle: '1 vídeo de hasta 30 segundos, en el formato que elijas.' },
+      'Redes': { precio: precio('redes'), detalle: '4 vídeos de hasta 30 segundos, en vertical y en cuadrado.' },
+      'Mensual': { precio: precio('mensual'), detalle: '8 vídeos al mes, en todos los formatos y sin permanencia.' }
+    };
+    var poner = function (id, texto) { document.getElementById('montar-' + id).textContent = texto; };
+    var elegido = function (nombre) { return montar.querySelector('input[name="' + nombre + '"]:checked').value; };
+    var pintarPack = function () {
+      var que = elegido('montar-que'), nombre = elegido('montar-pack'), pack = packs[nombre], web = precio('web');
+      var ahorro = 0, r;
+      if (que === 'web') {
+        r = ['Pack Web', euros(web), '', 'Pago único, con el dominio y el alojamiento del primer año.', 'Web', 'Quiero mi web'];
+      } else if (que === 'video') {
+        r = ['Pack ' + nombre, euros(pack.precio), nombre === 'Mensual' ? ' al mes' : '', pack.detalle, 'Pack ' + nombre, 'Quiero el pack ' + nombre];
+      } else if (nombre === 'Redes') {
+        ahorro = web + pack.precio - precio('completo');
+        r = ['Local completo: web + pack Redes', euros(precio('completo')), '', 'Por separado, desde ' + euros(web + pack.precio) + '. No se acumula con la oferta de lanzamiento.', 'Local completo', 'Quiero Local completo'];
+      } else if (nombre === 'Mensual') {
+        r = ['Web + pack Mensual', euros(web), ' y ' + euros(pack.precio) + ' al mes', 'La web se paga una vez; los 8 vídeos, cada mes y sin permanencia.', 'Web + pack Mensual', 'Quiero web y pack Mensual'];
+      } else {
+        r = ['Web + pack Básico', euros(web + pack.precio), '', 'La web, con dominio y alojamiento del primer año, y 1 vídeo.', 'Web + pack Básico', 'Quiero web y pack Básico'];
+      }
+      poner('nombre', r[0]); poner('precio', r[1]); poner('extra', r[2]); poner('detalle', r[3]); poner('pedir', r[5]);
+      document.getElementById('montar-pedir').setAttribute('data-interes', r[4]);
+      document.getElementById('montar-cuantos').hidden = que === 'web';
+      var pegatina = document.getElementById('montar-ahorro');
+      pegatina.hidden = !ahorro;
+      pegatina.textContent = 'Ahorras ' + euros(ahorro);
+    };
+    montar.querySelector('.montar-opciones').hidden = false;
+    montar.addEventListener('change', pintarPack);
+    pintarPack();
+  }
+
+  /* ---------- 0c3. Ideas por tipo de local: pestañas (flechas, Inicio y Fin con el teclado) ---------- */
+  var tablist = document.querySelector('.ideas-tabs');
+  if (tablist) {
+    var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
+    var activarTab = function (tab, foco) {
+      tabs.forEach(function (t) {
+        var si = t === tab, panel = document.getElementById(t.getAttribute('aria-controls'));
+        t.setAttribute('aria-selected', String(si));
+        t.tabIndex = si ? 0 : -1;
+        panel.hidden = !si;
+      });
+      if (foco) tab.focus();
+    };
+    tabs.forEach(function (t, i) {
+      var panel = document.getElementById(t.getAttribute('aria-controls'));
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', t.id);
+      t.addEventListener('click', function () { activarTab(t); });
+      t.addEventListener('keydown', function (e) {
+        var n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (n === undefined) return;
+        e.preventDefault();
+        activarTab(tabs[(n + tabs.length) % tabs.length], true);
+      });
+    });
+    tablist.hidden = false;
+    tablist.parentNode.classList.add('con-tabs');
+    activarTab(tabs[0]);
+  }
 
   /* ---------- 0d. Vídeo de la portada ----------
      Se carga cuando la página ya está lista. Se reproduce solo y sin sonido un máximo de 5 segundos
@@ -798,6 +858,7 @@
       status.textContent = '¡Gracias, ' + data.nombre + '! Hemos recibido tu mensaje y te responderemos lo antes posible en ' + data.email + '.';
       status.classList.add('is-success');
       form.reset();
+      elegirInteres('Demo gratis'); // el botón y el aviso vuelven a su estado inicial
       submitted = false; // el formulario vacío no debe marcar errores al salir de los campos
       status.focus(); // el foco va a la confirmación, justo debajo del botón
     }

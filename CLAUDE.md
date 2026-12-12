@@ -18,9 +18,11 @@ Los dos trabajan con su propio Claude y no programan: responde en español, en l
 - Los precios están en `index.html` (secciones Webs y Precios, y FAQ) y en `condiciones.html`: mantenlos iguales. Pack Web: 149 € con dominio y alojamiento del primer año; mantenimiento 29 €/mes (aprobados por Chris el 12-12-2026).
 - Webs de muestra en `muestras/` (Café Alba y Navaja, negocios inventados, con `noindex`). Sus capturas son `img/web-*.webp`: si cambia una muestra, rehazlas.
 - El vídeo de la portada se para solo a los 4,6 segundos (regla de los 5 segundos): no lo pongas en bucle.
-- WhatsApp: los botones se activan rellenando `WHATSAPP_NUMERO` en `js/main.js`.
+- WhatsApp: el número está en `WHATSAPP_NUMERO` (`js/main.js`) y en los enlaces `wa.me` de `index.html`. Si cambia, cámbialo en los dos sitios.
 - Los vídeos de muestra son de negocios inventados (Brasa 21, Café Alba, Navaja Barber Club, Hierro Gym): su descripción debe seguir diciendo que el nombre, los precios y la dirección son de ejemplo. No uses marcas reales.
-- Si cambia el vídeo destacado, actualiza también el bloque `<noscript>` de la sección de trabajos.
+- Si cambia un vídeo, actualiza también el bloque `<noscript>` de la sección de trabajos (están los cinco).
+- «Monta tu pack» (sección Precios) calcula con los atributos `data-` de `#monta-tu-pack`: si cambia un precio, cámbialo también ahí. Local completo (web + pack Redes): 269 €, no se acumula con el 30 % de lanzamiento.
+- Si cambian preguntas, precios o vídeos: `npm --prefix tools run seo` (datos para Google).
 
 ## Reglas técnicas
 - **Orden de los CSS:** se cargan en este orden: base, secciones, portada, animaciones. **El orden importa**: no muevas reglas de un archivo a otro sin comprobar el resultado.

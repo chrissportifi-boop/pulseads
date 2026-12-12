@@ -60,7 +60,7 @@ Estilo editorial «estudio 2026»: portada oscura con el nombre gigante, seccion
 Animaciones (en `js/main.js`, apartado 0, y en `css/animaciones.css`):
 - Intro con cortina: solo la primera visita de cada sesión.
 - Nombre de la portada letra a letra, titulares palabra a palabra, frase del estudio que se «enciende» al bajar y números que cuentan.
-- Franjas de texto gigante y efecto de profundidad (parallax) ligados al scroll: no se mueven solos.
+- Efecto de profundidad (parallax) ligado al scroll: no se mueve solo.
 - Cabecera que se esconde al bajar, barra de progreso, brillo que sigue al ratón y botón flotante «Pide tu anuncio» en móvil.
 
 Accesibilidad: si el visitante tiene activado «reducir movimiento» en su sistema, no se anima nada y todo se ve tal cual. Sin JavaScript, la web también se ve completa.
