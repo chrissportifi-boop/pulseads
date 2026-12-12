@@ -1,6 +1,6 @@
 /* =========================================================
    PulseAds · Portada
-   Nombre gigante, índice, anuncios flotantes, brillo y versión móvil de la portada.
+   Titular, anuncio en un móvil, web de muestra y brillo de la portada.
    ========================================================= */
 
 /* ---------- Portada ---------- */
@@ -37,96 +37,77 @@
 .hero-inner {
   position: relative;
   z-index: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 2.5rem;
-  padding-block: 1.25rem calc(1.75rem + var(--sheet)); /* la sección siguiente se superpone: no debe tapar la franja */
+  display: grid;
+  align-content: center;
+  gap: 2rem 3rem;
+  padding-block: clamp(1.75rem, 5vh, 4rem) calc(1.5rem + var(--sheet)); /* la sección siguiente se superpone */
 }
-.hero-meta, .hero-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 2.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--step--1);
-  color: var(--muted);
-}
-.hero-meta { padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
-.hero-strip { padding-top: 1.1rem; border-top: 1px solid var(--line); gap: 0.35rem 1.75rem; }
-
-.hero-main { display: grid; gap: 2rem; margin-top: auto; }
-.hero-title { margin: 0; }
+.hero-title { margin: 0 0 clamp(1.1rem, 2.5vh, 1.75rem); }
 .hero-wordmark {
-  display: block;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(3.25rem, 16.5vw, 15.5rem);
-  line-height: 0.82;
-  letter-spacing: -0.035em;
+  font-size: clamp(3.4rem, 17vw, 6.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
   margin-left: -0.04em;
 }
-.hero-side { display: grid; gap: 1.75rem; align-items: start; }
-.hero-lead { max-width: 30rem; margin: 0; color: var(--muted); font-size: var(--step-1); }
-.hero-lead em { font-style: normal; color: var(--accent-text); }
-.hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; }
-.hero-side .btn { justify-self: start; }
+.hero-wordmark em { font-style: normal; color: var(--coral); white-space: nowrap; }
+.hero-lead { max-width: 31rem; margin: 0; color: #CFC9C1; font-size: var(--step-1); }
+.hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.6rem; }
+.hero-nota { margin: 1rem 0 0; color: var(--muted); font-size: var(--step--1); max-width: 30rem; }
+.btn-linea { background: none; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--field); }
+@media (hover: hover) { .btn-linea:hover { background: rgb(242 240 237 / .1); } }
 
-.hero-index ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.1rem; }
-.hero-index a {
-  display: inline-flex;
-  gap: 0.9rem;
-  align-items: baseline;
-  min-height: 2rem;
-  padding-block: 0.15rem;
-  color: var(--text);
-  font-size: var(--step--1);
-  text-decoration: none;
-}
-.hero-index a span { color: var(--muted); font-variant-numeric: tabular-nums; }
-@media (hover: hover) { .hero-index a:hover { color: #FF8A70; } }
-
-@media (max-height: 40rem) {
-  .hero-wordmark { font-size: clamp(3.25rem, min(16.5vw, 26svh), 15.5rem); }
-}
-@media (min-width: 56rem) {
-  .hero-side { grid-template-columns: 1fr auto auto; gap: 3rem; align-items: end; }
-  .hero-index { order: 2; }
-  .hero-side .btn { order: 3; }
-}
-
-/* ---------- Portada: anuncios flotando y retícula ---------- */
 .hero-art::before { /* líneas verticales finas, como una retícula de estudio */
   content: ""; position: absolute; inset: 0;
   background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), rgb(242 240 237 / .045) calc(25% - 1px) 25%);
 }
-.hero-cards-slot { display: none; }
-@media (min-width: 56rem) {
-  /* El hueco libre de la portada decide el tamaño: alto disponible y proporción 9:16 */
-  .hero-cards-slot { display: block; position: relative; flex: 1 1 0; min-height: 0; margin-block: -1rem; container-type: size; }
-  .hero-cards { position: absolute; top: 6%; bottom: 10%; right: 9%; aspect-ratio: 9 / 16; max-height: 24rem; }
-  .hero-card { position: absolute; max-width: none; box-shadow: 0 30px 60px rgb(0 0 0 / .45), inset 0 0 0 1px rgb(255 255 255 / .06); }
-  .hero-card-a { inset: 0; width: 100%; height: 100%; transform: rotate(-5deg); }
-  .hero-card-b { width: 70%; left: -66%; bottom: 4%; transform: rotate(6deg); }
-  .hero-main { margin-top: 0; }
-}
-/* Si el hueco es muy bajo, las tarjetas no se muestran (quedarían diminutas) */
-@container (max-height: 11rem) {
-  .hero-cards { display: none; }
-}
 
-/* ---------- Móvil: portada y menú a pantalla completa ---------- */
+/* ---------- Portada: un anuncio en un móvil y, detrás, una web de muestra ---------- */
+.hero-muestra { position: relative; width: min(100%, 25rem); margin-inline: auto; }
+.hero-movil {
+  position: relative; z-index: 2; width: 56%; margin-left: auto; padding: .45rem;
+  aspect-ratio: 9 / 16.2; border-radius: 2rem; background: #0B0A09;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16), 0 34px 60px -20px rgb(0 0 0 / .8), 0 0 110px -10px rgb(240 74 45 / .5);
+}
+.hero-movil img, .hero-movil video { position: absolute; inset: .45rem; width: calc(100% - .9rem); height: calc(100% - .9rem); object-fit: cover; border-radius: 1.6rem; }
+.hero-movil video { opacity: 0; transition: opacity .3s; }
+.hero-movil.con-video video { opacity: 1; }
+.hero-play {
+  position: absolute; z-index: 3; left: 50%; bottom: 1.2rem; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; padding: .4rem 1.05rem;
+  border: 0; border-radius: 999px; background: #F2F0ED; color: #111111;
+  font: 600 var(--step--1)/1 var(--font-body); white-space: nowrap; cursor: pointer;
+  box-shadow: 0 10px 26px rgb(0 0 0 / .5);
+}
+.hero-play[hidden] { display: none; }
+.hero-play:focus-visible { outline: 3px solid #111111; outline-offset: 2px; box-shadow: 0 0 0 5px #F2F0ED; }
+.hero-play-ico { width: 0; height: 0; border-left: .7rem solid currentColor; border-block: .42rem solid transparent; }
+.hero-play.en-marcha .hero-play-ico { width: .65rem; height: .8rem; border: 0; border-inline: .22rem solid currentColor; }
+@media (hover: hover) { .hero-play:hover { background: #FFFFFF; } }
+.hero-web {
+  position: absolute; z-index: 1; left: 0; top: 16%; width: 78%; border-radius: .7rem; overflow: hidden;
+  background: #24211E; box-shadow: 0 0 0 1px rgb(255 255 255 / .14), 0 30px 60px -20px rgb(0 0 0 / .7);
+  transform: rotate(-4deg);
+}
+.hero-web img { display: block; width: 100%; height: auto; }
+.hero-web-barra { display: flex; gap: .32rem; padding: .5rem .65rem; }
+.hero-web-barra i { width: .45rem; height: .45rem; border-radius: 50%; background: #6A645D; }
+.hero-muestra .sticker { position: absolute; z-index: 4; right: -2%; top: -2%; transform: rotate(7deg); font-size: clamp(1rem, .9rem + .5vw, 1.3rem); }
+
+@media (min-width: 56rem) {
+  .hero-inner { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); align-items: center; }
+  .hero-wordmark { font-size: clamp(4.5rem, min(8vw, 17svh), 8.25rem); }
+  .hero-muestra { width: min(100%, 37rem, 84svh); margin-inline: auto 0; }
+  .hero-movil { width: 52%; }
+  .hero-web { width: 84%; top: 20%; }
+}
+/* En el móvil asoma el anuncio por debajo del texto */
 @media (max-width: 55.99rem) {
-  .hero-wordmark { font-size: clamp(3.25rem, 19.5vw, 15.5rem); }
-  .hero-index { display: none; }            /* en móvil ya está el menú */
-  .hero-strip { gap: .3rem 1.1rem; }        /* los 6 formatos caben sin cortarse */
-  .hero-cards-slot { display: block; position: relative; flex: 1 1 0; min-height: 0; container-type: size; margin-block: -.5rem; }
-  .hero-cards { position: absolute; top: 4%; bottom: 6%; right: 6%; aspect-ratio: 9 / 16; max-height: 15rem; }
-  .hero-card { position: absolute; max-width: none; box-shadow: 0 24px 48px rgb(0 0 0 / .45), inset 0 0 0 1px rgb(255 255 255 / .06); }
-  .hero-card-a { inset: 0; width: 100%; height: 100%; transform: rotate(-5deg); }
-  .hero-card-b { width: 68%; left: -70%; bottom: 2%; transform: rotate(6deg); }
-  .hero-main { margin-top: 0; }
+  .hero-inner { align-content: start; }
+  .hero-muestra { margin-bottom: calc(-1 * clamp(2rem, 12vw, 5rem)); }
+  .hero-cta { gap: .5rem; }
+  .hero-cta .btn { padding-inline: 1.15rem; }
 }
 
 /* ---------- Brillo que sigue al ratón en la portada (solo ratón) ---------- */

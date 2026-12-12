@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Café Alba · Web de muestra de PulseAds</title>
+  <meta name="description" content="Web de muestra de una cafetería inventada, hecha por PulseAds.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F3BD5B">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../fonts/bricolage-grotesque-800.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: "Bricolage Grotesque"; src: url("../../fonts/bricolage-grotesque-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+    @font-face { font-family: "Inter"; src: url("../../fonts/inter-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Inter"; src: url("../../fonts/inter-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+    :root { --sol: #F3BD5B; --cafe: #341D10; --teja: #A93F1C; --taza: #FFFFFF; --leche: #FFF6E6; --gris: #6B5040; --linea: rgba(52,29,16,.18); --g: clamp(1.1rem, 5vw, 4.5rem); }
+    * { box-sizing: border-box; margin: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 4.75rem; }
+    body { font: 400 1.0625rem/1.55 Inter, system-ui, sans-serif; color: var(--cafe); background: var(--taza); }
+    h1, h2, h3, .d { font-family: "Bricolage Grotesque", "Arial Black", sans-serif; font-weight: 800; letter-spacing: -.035em; line-height: .98; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    a { color: inherit; } button { font: inherit; color: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--cafe); outline-offset: 3px; }
+    .skip { position: absolute; left: -999px; } .skip:focus { left: 1rem; top: 1rem; z-index: 20; background: #fff; padding: .6rem 1rem; }
+    .muestra { background: var(--cafe); color: #F4E7D8; font-size: .875rem; padding: .6rem var(--g); text-align: center; } .muestra a { font-weight: 600; }
+    .cab { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem var(--g); background: var(--sol); }
+    .cab .d { font-size: 1.45rem; text-decoration: none; }
+    .cab nav { display: none; gap: 1.75rem; } .cab nav a { text-decoration: none; padding: .5rem 0; } .cab nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .6rem 1.5rem; border: 0; border-radius: 99rem; background: var(--cafe); color: #fff; font-weight: 600; text-decoration: none; transition: background .2s; } .btn:hover { background: #55331F; }
+    .btn-linea { background: none; color: var(--cafe); box-shadow: inset 0 0 0 1.5px var(--cafe); } .btn-linea:hover { background: rgba(52,29,16,.1); }
+    .cab .btn { min-height: 2.75rem; padding-inline: 1.2rem; }
+
+    .hero { background: var(--sol); overflow: hidden; display: grid; gap: 2rem; padding: 2rem var(--g) 0; }
+    h1 { font-size: clamp(3.3rem, 14.5vw, 7.6rem); line-height: .9; }
+    .hero p { margin: 1.3rem 0 1.6rem; max-width: 27rem; font-size: 1.15rem; }
+    .fila { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .sol { position: relative; width: min(100%, 34rem); margin: 0 auto -18%; aspect-ratio: 1; }
+    .sol img { border-radius: 50%; box-shadow: 0 0 0 clamp(.9rem, 3vw, 1.75rem) #F8D48F; }
+    .etq { position: absolute; left: -1%; top: 8%; background: var(--teja); color: #fff; border-radius: 50%; width: 7.4rem; aspect-ratio: 1; display: grid; place-content: center; text-align: center; font-size: .85rem; line-height: 1.2; transform: rotate(-10deg); } .etq .d { font-size: 1.75rem; }
+
+    section { padding: clamp(3.25rem, 9vw, 6.5rem) var(--g); }
+    h2 { font-size: clamp(2.3rem, 7vw, 4.4rem); }
+    .tabs { display: flex; gap: .5rem; margin: 1.6rem 0 1rem; overflow-x: auto; scrollbar-width: none; padding: .25rem; margin-inline: -.25rem; }
+    .tabs button { flex: none; min-height: 2.75rem; padding: .4rem 1.25rem; border: 1.5px solid var(--cafe); border-radius: 99rem; background: none; font-weight: 600; } .tabs [aria-selected="true"] { background: var(--cafe); color: #fff; }
+    .carta { display: grid; gap: 2.5rem; align-items: start; }
+    .carta ul { list-style: none; padding: 0; } .carta li { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; align-items: baseline; padding: .95rem 0; border-bottom: 1px solid var(--linea); }
+    .carta li b { font-size: 1.15rem; font-weight: 600; } .carta li .d { font-size: 1.35rem; } .carta li span:last-child:not(.d) { color: var(--gris); font-size: .97rem; }
+    .carta figure { border-radius: 1.25rem; overflow: hidden; aspect-ratio: 4/5; max-height: 38rem; width: 100%; }
+    [role="tabpanel"][hidden] { display: none; }
+
+    .menu { background: var(--teja); color: #fff; display: grid; gap: 1.5rem; align-items: center; } .menu p { font-size: 1.15rem; max-width: 30rem; margin-top: 1rem; } .menu .precio { font-size: clamp(5rem, 20vw, 11rem); letter-spacing: -.06em; white-space: nowrap; } .menu .btn { background: #fff; color: var(--cafe); margin-top: 1.5rem; } .menu .btn:hover { background: #FFE9D9; }
+    .menu :focus-visible { outline-color: #fff; }
+    .local { display: grid; gap: .6rem; padding-bottom: 0; } .fotos { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: 1.5rem; } .fotos figure { border-radius: 1.25rem; overflow: hidden; aspect-ratio: 3/4; }
+    .visita { display: grid; gap: 2.5rem; } .visita address { font-style: normal; margin: 1rem 0 1.5rem; font-size: 1.15rem; }
+    table { border-collapse: collapse; width: 100%; max-width: 28rem; } th { font-weight: 400; text-align: left; } td { text-align: right; font-weight: 600; } th, td { padding: .65rem 0; border-bottom: 1px solid var(--linea); } tr.hoy { color: var(--teja); } tr.hoy th { font-weight: 600; }
+    footer { background: var(--leche); padding: 1.5rem var(--g); font-size: .9rem; color: var(--gris); }
+    .aviso { position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 1rem); z-index: 15; width: min(92vw, 27rem); background: var(--cafe); color: #fff; padding: .95rem 1.2rem; border-radius: .8rem; box-shadow: 0 .8rem 2.4rem rgba(52,29,16,.35); opacity: 0; visibility: hidden; transition: .25s; } .aviso.ver { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+    @media (min-width: 56rem) {
+      .cab nav { display: flex; }
+      .hero { grid-template-columns: 1.1fr .9fr; align-items: center; gap: 3rem; padding-top: 1rem; min-height: min(46rem, calc(100vh - 7rem)); } .sol { margin: 2rem 0 -12%; align-self: end; }
+      .carta { grid-template-columns: 1.2fr .8fr; gap: 5rem; } .menu { grid-template-columns: 1fr auto; gap: 4rem; } .visita { grid-template-columns: 1fr 1fr; gap: 5rem; }
+      .fotos { grid-template-columns: 1.5fr 1fr; } .fotos figure { aspect-ratio: auto; height: 34rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <aside class="muestra" aria-label="Aviso">Web de muestra de un negocio inventado. <a href="../../index.html#webs">Hecha por PulseAds</a></aside>
+  <header class="cab">
+    <a class="d" href="#inicio">Café Alba</a>
+    <nav aria-label="Secciones"><a href="#carta">Carta</a><a href="#local">El local</a><a href="#visita">Dónde estamos</a></nav>
+    <button class="btn" type="button" data-aviso="Aquí tus clientes reservarían mesa por WhatsApp.">Reservar mesa</button>
+  </header>
+
+  <main id="contenido">
+    <div class="hero" id="inicio">
+      <div>
+        <h1>Los buenos días empiezan aquí</h1>
+        <p>Café recién molido, bollería del horno y tostadas para sentarse sin prisa.</p>
+        <div class="fila"><a class="btn" href="#carta">Ver la carta</a><button class="btn btn-linea" type="button" data-aviso="Aquí se abriría Google Maps con la ruta hasta tu local.">Cómo llegar</button></div>
+      </div>
+      <div class="sol"><img src="img/croissant.webp" width="900" height="900" alt="Croissant y café en una mesa de mármol" fetchpriority="high"><div class="etq">Desayuno<span class="d">4,50 €</span></div></div>
+    </div>
+
+    <section id="carta">
+      <h2>La carta</h2>
+      <div class="tabs" role="tablist" aria-label="Partes de la carta">
+        <button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">Cafés</button>
+        <button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Desayunos</button>
+        <button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Brunch</button>
+      </div>
+      <div class="carta">
+        <div>
+          <div role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0"><ul>
+            <li><b>Solo o cortado</b><span class="d">1,60 €</span><span>Café de la casa, recién molido</span></li>
+            <li><b>Con leche</b><span class="d">1,90 €</span><span>Leche entera, de avena o sin lactosa</span></li>
+            <li><b>Capuchino</b><span class="d">2,40 €</span><span>Con espuma cremosa y cacao</span></li>
+            <li><b>Café con hielo</b><span class="d">1,80 €</span><span>Servido aparte, como debe ser</span></li>
+          </ul></div>
+          <div role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden><ul>
+            <li><b>Desayuno completo</b><span class="d">4,50 €</span><span>Café, tostada y zumo natural</span></li>
+            <li><b>Croissant de mantequilla</b><span class="d">2,20 €</span><span>Solo o a la plancha</span></li>
+            <li><b>Tostada con tomate</b><span class="d">2,60 €</span><span>Pan de masa madre y aceite de oliva</span></li>
+            <li><b>Yogur con granola</b><span class="d">3,80 €</span><span>Con fruta de temporada</span></li>
+          </ul></div>
+          <div role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden><ul>
+            <li><b>Tostada de aguacate y huevo</b><span class="d">7,50 €</span><span>Con tomate cherry y albahaca</span></li>
+            <li><b>Huevos revueltos</b><span class="d">6,90 €</span><span>Con pan tostado y mantequilla</span></li>
+            <li><b>Tortitas</b><span class="d">6,50 €</span><span>Con fruta y sirope</span></li>
+            <li><b>Brunch para dos</b><span class="d">24 €</span><span>Dos platos, bollería, café y zumo</span></li>
+          </ul></div>
+        </div>
+        <figure><img src="img/tostada.webp" width="760" height="1351" loading="lazy" alt="Tostada de aguacate, huevo y tomate vista desde arriba"></figure>
+      </div>
+    </section>
+
+    <section class="menu" aria-labelledby="menu-t">
+      <div><h2 id="menu-t">Desayuno completo</h2><p>Café, tostada y zumo natural. De lunes a viernes, de 8:00 a 12:00.</p><button class="btn" type="button" data-aviso="Aquí tus clientes encargarían el desayuno por WhatsApp.">Encargar para llevar</button></div>
+      <p class="d precio" style="margin:0">4,50 €</p>
+    </section>
+
+    <section class="local" id="local">
+      <h2>Un sitio para quedarse</h2>
+      <div class="fotos">
+        <figure><img src="img/barra.webp" width="900" height="1600" loading="lazy" alt="Barra de madera de la cafetería con un capuchino" style="object-position:50% 60%"></figure>
+        <figure><img src="img/barista.webp" width="760" height="1351" loading="lazy" alt="Preparación de un café con leche" style="object-position:50% 65%"></figure>
+      </div>
+    </section>
+
+    <section class="visita" id="visita">
+      <div>
+        <h2>Ven a desayunar</h2>
+        <address>Calle del Sol, 8<br>Dirección de ejemplo</address>
+        <div class="fila"><button class="btn" type="button" data-aviso="Aquí se abriría Google Maps con la ruta hasta tu local.">Cómo llegar</button><button class="btn btn-linea" type="button" data-aviso="Aquí el móvil llamaría directamente a tu local.">Llamar</button></div>
+      </div>
+      <table>
+        <caption class="d" style="text-align:left;font-size:1.5rem;margin-bottom:.8rem">Horario</caption>
+        <tbody>
+          <tr data-dias="1 2 3 4 5"><th scope="row">Lunes a viernes</th><td>8:00 – 20:00</td></tr>
+          <tr data-dias="6"><th scope="row">Sábado</th><td>9:00 – 20:00</td></tr>
+          <tr data-dias="0"><th scope="row">Domingo</th><td>9:00 – 15:00</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <footer>Café Alba es un negocio inventado: el nombre, los precios y la dirección son de ejemplo.</footer>
+  <p class="aviso" id="aviso" role="status"></p>
+
+  <script>
+    (function () {
+      var aviso = document.getElementById('aviso'), reloj;
+      document.querySelectorAll('[data-aviso]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          aviso.textContent = b.getAttribute('data-aviso'); aviso.classList.add('ver'); clearTimeout(reloj);
+          reloj = setTimeout(function () { aviso.classList.remove('ver'); }, 4500);
+        });
+      });
+      // Pestañas de la carta (también con las flechas del teclado)
+      var tabs = [].slice.call(document.querySelectorAll('[role="tab"]'));
+      function elegir(t) {
+        tabs.forEach(function (x) {
+          var si = x === t; x.setAttribute('aria-selected', si); x.tabIndex = si ? 0 : -1;
+          document.getElementById(x.getAttribute('aria-controls')).hidden = !si;
+        });
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { elegir(t); });
+        t.addEventListener('keydown', function (e) {
+          var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+          var n = tabs[(i + d + tabs.length) % tabs.length]; elegir(n); n.focus(); e.preventDefault();
+        });
+      });
+      var dia = String(new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Madrid' })).getDay());
+      document.querySelectorAll('tr[data-dias]').forEach(function (f) { if (f.getAttribute('data-dias').split(' ').indexOf(dia) > -1) f.classList.add('hoy'); });
+    })();
+  </script>
+</body>
+</html>

@@ -79,6 +79,22 @@ async function pagina(b, { w = 1440, h = 900, tema = 'light', mov = 'reduce', in
       await q.close();
     }
   }
+  // Webs de muestra
+  const muestras = [];
+  for (const f of fs.readdirSync(path.join(RAIZ, 'muestras'))) {
+    for (const w of [320, 390, 1280]) {
+      const q = await pagina(b, { w });
+      vigilar(q);
+      await q.goto(`${srv.url}muestras/${f}/index.html`, { waitUntil: 'networkidle0' });
+      await q.evaluate(axeFuente);
+      const r = await q.evaluate(() => window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] }));
+      r.violations.forEach((x) => muestras.push(`${f}/${w} ${x.id}`));
+      const o = await q.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (o > 0) muestras.push(`${f} desborda ${o}px a ${w}`);
+      await q.close();
+    }
+  }
+  res('Webs de muestra accesibles', !muestras.length, muestras.slice(0, 6).join(' | '));
   res('Páginas legales accesibles', !legal.length, legal.slice(0, 6).join(' | '));
 
   // 3. Animaciones

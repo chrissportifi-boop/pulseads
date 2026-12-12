@@ -17,6 +17,11 @@ function servidor() {
         res.writeHead(206, { ...cab, 'Content-Range': `bytes ${ini}-${fin}/${total}`, 'Content-Length': fin - ini + 1 });
         return fs.createReadStream(f, { start: ini, end: fin }).pipe(res);
       }
+      // Textos comprimidos, igual que en GitHub Pages (si no, Lighthouse mide de menos)
+      if (/\.(html|css|js|svg|json|xml|vtt|txt)$/.test(f) && /gzip/.test(req.headers['accept-encoding'] || '')) {
+        res.writeHead(200, { ...cab, 'Content-Encoding': 'gzip' });
+        return res.end(require('zlib').gzipSync(fs.readFileSync(f)));
+      }
       res.writeHead(200, { ...cab, 'Content-Length': total });
       fs.createReadStream(f).pipe(res);
     });

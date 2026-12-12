@@ -87,7 +87,7 @@
         io.unobserve(t);
       });
     }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
-    var targets = '.reveal, .reveal-clip, .reveal-up, .facts';
+    var targets = '.reveal, .reveal-clip, .reveal-up';
     document.querySelectorAll(targets).forEach(function (n) { io.observe(n); });
 
     // Partir los textos animados cuando el navegador esté libre (no retrasa la carga)
@@ -191,7 +191,7 @@
        vea y la sección de destino aparece al levantarse. Dura algo más de un segundo. */
     var cortina = document.querySelector('.nav-cortina');
     var cortinaTexto = cortina && cortina.querySelector('.nav-cortina-texto span');
-    var NOMBRES = { inicio: 'Inicio', estudio: 'El estudio', ejemplos: 'Trabajos', servicios: 'Servicios', proceso: 'Método', precios: 'Precios', locales: 'Para quién', nosotros: 'Equipo', faq: 'Preguntas', contacto: 'Contacto' };
+    var NOMBRES = { inicio: 'Inicio', estudio: 'El estudio', ejemplos: 'Trabajos', servicios: 'Servicios', webs: 'Webs', proceso: 'Método', precios: 'Precios', locales: 'Ideas', nosotros: 'Equipo', faq: 'Preguntas', contacto: 'Contacto' };
     var ENTRA = 500, ESPERA = 150, SALE = 640;
     navAnimada = !!cortina;
 
@@ -310,30 +310,97 @@
   /* ---------- 0c. WhatsApp y servicio elegido ---------- */
   if (WHATSAPP_NUMERO) {
     document.querySelectorAll('[data-whatsapp]').forEach(function (a) {
-      a.href = 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(WHATSAPP_TEXTO);
+      a.href = 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(a.getAttribute('data-whatsapp') || WHATSAPP_TEXTO);
       a.target = '_blank';
       a.rel = 'noopener';
       a.hidden = false;
     });
     document.documentElement.classList.add('has-wa');
   }
-  // Los botones de demo y de packs dejan elegida esa opción en el formulario
-  // (sin desplegable: si es un pack, el formulario lo dice y el botón cambia)
+  // Los botones de la página dejan elegida su opción en el formulario, que también se puede
+  // cambiar a mano con «¿Qué necesitas?». Un pack concreto se recuerda en un aviso.
+  var campoInteres = document.getElementById('interes');
+  function elegirInteres(valor) {
+    if (!campoInteres) return;
+    var esPack = /^Pack /.test(valor);
+    var tipo = esPack ? 'Demo gratis' : valor;
+    campoInteres.value = valor;
+    document.querySelectorAll('input[name="tipo"]').forEach(function (r) { r.checked = r.value === tipo; });
+    var aviso = document.getElementById('form-interes');
+    if (aviso) {
+      aviso.hidden = !esPack;
+      aviso.textContent = esPack ? 'Nos pides el ' + valor + '. Te responderemos con un presupuesto cerrado.' : '';
+    }
+    var enviar = document.querySelector('#form-contacto button[type="submit"]');
+    if (enviar) enviar.textContent = valor === 'Demo gratis' ? 'Pedir mi demo gratis' : esPack ? 'Pedir el ' + valor : valor === 'Web' ? 'Pedir mi web' : 'Pedir vídeo y web';
+  }
   document.addEventListener('click', function (e) {
     var enlace = e.target.closest && e.target.closest('[data-interes]');
-    var campo = document.getElementById('interes');
-    if (!enlace || !campo) return;
-    var elegido = enlace.getAttribute('data-interes');
-    campo.value = elegido;
-    var aviso = document.getElementById('form-interes');
-    var enviar = document.querySelector('#form-contacto button[type="submit"]');
-    var esDemo = elegido === 'Demo gratis';
-    if (aviso) {
-      aviso.hidden = esDemo;
-      aviso.textContent = esDemo ? '' : 'Nos pides información del ' + elegido + '. Te responderemos con un presupuesto cerrado.';
-    }
-    if (enviar) enviar.textContent = esDemo ? 'Pedir mi demo gratis' : 'Pedir el ' + elegido;
+    if (enlace) elegirInteres(enlace.getAttribute('data-interes'));
   });
+  document.querySelectorAll('input[name="tipo"]').forEach(function (r) {
+    r.addEventListener('change', function () { elegirInteres(r.value); });
+  });
+
+  /* ---------- 0d. Vídeo de la portada ----------
+     Se carga cuando la página ya está lista. Se reproduce solo y sin sonido un máximo de 5 segundos
+     (nunca si se pide reducir el movimiento o ahorrar datos); el botón lo pone entero y con sonido. */
+  var heroMovil = document.getElementById('hero-movil');
+  var heroPlay = document.getElementById('hero-play');
+  if (heroMovil && heroPlay) {
+    var heroTxt = heroPlay.querySelector('.hero-play-txt');
+    var heroVideo = null, heroSolo = false;
+    var crearHeroVideo = function () {
+      if (heroVideo) return heroVideo;
+      heroVideo = document.createElement('video');
+      heroVideo.playsInline = true;
+      heroVideo.setAttribute('playsinline', '');
+      heroVideo.setAttribute('aria-label', 'Vídeo: anuncio de muestra de una hamburguesería');
+      heroVideo.preload = 'auto';
+      heroVideo.src = 'videos/hamburgueseria-brasa21.mp4';
+      heroVideo.addEventListener('playing', function () { heroMovil.classList.add('con-video'); });
+      heroVideo.addEventListener('timeupdate', function () {
+        if (heroSolo && heroVideo.currentTime > 4.6) { heroSolo = false; heroVideo.pause(); }
+      });
+      var pintar = function () {
+        var sonando = !heroVideo.paused && !heroSolo;
+        heroPlay.classList.toggle('en-marcha', sonando);
+        heroTxt.textContent = sonando ? 'Pausar' : 'Ver con sonido';
+      };
+      ['play', 'pause', 'ended'].forEach(function (ev) { heroVideo.addEventListener(ev, pintar); });
+      heroMovil.insertBefore(heroVideo, heroPlay);
+      return heroVideo;
+    };
+    heroPlay.hidden = false;
+    heroPlay.addEventListener('click', function () {
+      var v = crearHeroVideo();
+      if (!v.paused && !heroSolo) { v.pause(); return; }
+      if (v.muted || v.ended) v.currentTime = 0;   // la primera vez, desde el principio
+      heroSolo = false;
+      v.muted = false;
+      v.play();
+      heroPlay.classList.add('en-marcha');
+      heroTxt.textContent = 'Pausar';
+    });
+    var ahorro = navigator.connection && navigator.connection.saveData;
+    if (!reduceMotion && !ahorro) {
+      var arrancar = function () {
+        setTimeout(function () {
+          if (heroVideo || window.scrollY > window.innerHeight) return;
+          var v = crearHeroVideo();
+          v.muted = true;
+          heroSolo = true;
+          var p = v.play();
+          if (p && p.catch) p.catch(function () { heroSolo = false; });
+        }, 1600);
+      };
+      if (document.readyState === 'complete') arrancar(); else window.addEventListener('load', arrancar);
+    }
+    // Al salir de la portada se para
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { if (!e[0].isIntersecting && heroVideo) heroVideo.pause(); }).observe(heroMovil);
+    }
+  }
 
   /* ---------- 1. Menú móvil ---------- */
   var toggle = document.querySelector('.nav-toggle');
@@ -565,7 +632,7 @@
         return '';
       },
       mensaje: function (v) {
-        if (!v) return 'Cuéntanos qué quieres anunciar.';
+        if (!v) return 'Cuéntanos tu idea en un par de frases.';
         if (v.length < 10) return 'Escribe un poco más (al menos 10 caracteres) para que podamos ayudarte.';
         return '';
       },
@@ -673,6 +740,7 @@
 
     // Botón ocupado: aria-disabled en lugar de disabled para que el foco no se pierda
     function setSending(on) {
+      if (on) buttonText = button.textContent;
       sending = on;
       button.textContent = on ? 'Enviando…' : buttonText;
       if (on) button.setAttribute('aria-disabled', 'true');

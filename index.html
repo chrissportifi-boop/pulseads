@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PulseAds · Vídeos publicitarios con IA para locales</title>
-  <meta name="description" content="Vídeos publicitarios con IA para bares, restaurantes, tiendas, peluquerías y gimnasios. Cuéntanos tu idea y la convertimos en un anuncio listo para redes.">
+  <title>PulseAds · Vídeos con IA y webs para locales en Madrid</title>
+  <meta name="description" content="Vídeos publicitarios con IA y webs con dominio para bares, restaurantes, tiendas, peluquerías y gimnasios de Madrid. Pide una demo gratis de 10 segundos.">
   <meta name="theme-color" content="#0E0D0C">
   <meta name="color-scheme" content="dark">
 
@@ -16,8 +16,8 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:site_name" content="PulseAds">
-  <meta property="og:title" content="PulseAds · Vídeos publicitarios con IA para locales">
-  <meta property="og:description" content="Vídeos con IA que hacen que tu local se note. Anuncios para redes, ofertas y eventos.">
+  <meta property="og:title" content="PulseAds · Vídeos con IA y webs para locales">
+  <meta property="og:description" content="Haz que tu local se note: anuncios en vídeo para tus redes y webs con tu propio dominio. Demo gratis de 10 segundos.">
   <meta property="og:url" content="https://chrissportifi-boop.github.io/pulseads/">
   <meta property="og:image" content="https://chrissportifi-boop.github.io/pulseads/img/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -32,12 +32,12 @@
 
   <!-- Tipografías autoalojadas: se precargan la del nombre gigante y la de los titulares -->
   <link rel="preload" href="fonts/bricolage-grotesque-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/inter-300.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
   <!-- ?v= lo actualiza solo «npm run version» (carpeta tools): evita que el navegador use archivos antiguos -->
-  <link rel="stylesheet" href="css/base.css?v=84246bc014">
-  <link rel="stylesheet" href="css/secciones.css?v=84246bc014">
-  <link rel="stylesheet" href="css/portada.css?v=84246bc014">
-  <link rel="stylesheet" href="css/animaciones.css?v=84246bc014">
+  <link rel="stylesheet" href="css/base.css?v=803b5b9c10">
+  <link rel="stylesheet" href="css/secciones.css?v=803b5b9c10">
+  <link rel="stylesheet" href="css/portada.css?v=803b5b9c10">
+  <link rel="stylesheet" href="css/animaciones.css?v=803b5b9c10">
 
   <!-- Marca que hay JavaScript para activar menú móvil y animaciones (sin JS todo sigue visible) -->
   <script>
@@ -60,7 +60,8 @@
     "url": "https://chrissportifi-boop.github.io/pulseads/",
     "logo": "https://chrissportifi-boop.github.io/pulseads/img/icon-512.png",
     "image": "https://chrissportifi-boop.github.io/pulseads/img/og-image.png",
-    "description": "Estudio que crea vídeos publicitarios con inteligencia artificial para locales y negocios de barrio.",
+    "description": "Estudio que crea vídeos publicitarios con inteligencia artificial y webs para locales y negocios de barrio.",
+    "areaServed": "Madrid",
     "email": "ceigiggm@gmail.com",
     "founder": [
       { "@type": "Person", "name": "Christian Gómez Moreno" },
@@ -91,9 +92,9 @@
         <ul class="nav-list" id="menu-principal">
           <li><a href="#ejemplos">Trabajos</a></li>
           <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#webs">Webs</a></li>
           <li><a href="#proceso">Método</a></li>
           <li><a href="#precios">Precios</a></li>
-          <li><a href="#nosotros">Equipo</a></li>
           <li><a href="#faq">Preguntas</a></li>
           <li><a class="btn btn-light btn-small" href="#contacto" data-interes="Demo gratis">Pide tu demo gratis</a></li>
         </ul>
@@ -120,84 +121,25 @@
       </div>
 
       <div class="container hero-inner">
-        <ul class="hero-meta hero-in" style="--d:0" aria-label="Datos del estudio">
-          <li>Estudio de vídeo publicitario con IA</li>
-          <li>España</li>
-          <li>Desde 2026</li>
-        </ul>
-
-        <!-- Anuncios ilustrados flotando: ocupan el hueco entre la línea superior y el nombre (se ocultan si no caben) -->
-        <div class="hero-cards-slot" aria-hidden="true">
-          <div class="hero-cards" data-speed="0.18">
-            <div class="frame frame-9x16 hero-card hero-card-a">
-              <div class="mock mock-story">
-                <span class="mock-segs"><i></i><i></i><i></i></span>
-                <span class="mock-kicker">Esta semana</span>
-                <span class="mock-title">Tu local se nota</span>
-                <span class="mock-chip">Ver más</span>
-              </div>
-            </div>
-            <div class="frame frame-1x1 hero-card hero-card-b">
-              <div class="mock mock-square">
-                <span class="mock-kicker">Nuevo</span>
-                <span class="mock-title">En redes<br>hoy</span>
-              </div>
-            </div>
+        <div class="hero-texto">
+          <h1 id="hero-titulo" class="hero-title hero-wordmark"><span class="ch" style="--i:0">Haz</span> <span class="ch" style="--i:1">que</span> <span class="ch" style="--i:2">tu</span> <span class="ch" style="--i:3">local</span> <em><span class="ch" style="--i:4">se</span> <span class="ch" style="--i:5">note.</span></em></h1>
+          <p class="hero-lead hero-in" style="--d:1">Anuncios en vídeo para tus redes y webs con tu propio dominio, para bares, tiendas, peluquerías y gimnasios de Madrid.</p>
+          <div class="hero-cta hero-in" style="--d:2">
+            <a class="btn btn-light btn-arrow" href="#contacto" data-interes="Demo gratis">Pide tu demo gratis</a>
+            <a class="btn btn-linea" href="#ejemplos">Ver trabajos</a>
           </div>
+          <p class="hero-nota hero-in" style="--d:3">La demo es un vídeo de 10 segundos de tu local. Sin pago y sin compromiso.</p>
         </div>
 
-        <div class="hero-main">
-          <h1 id="hero-titulo" class="hero-title">
-            <span class="hero-wordmark" aria-hidden="true"><span class="ch" style="--i:0">P</span><span class="ch" style="--i:1">u</span><span class="ch" style="--i:2">l</span><span class="ch" style="--i:3">s</span><span class="ch" style="--i:4">e</span><span class="ch" style="--i:5">A</span><span class="ch" style="--i:6">d</span><span class="ch" style="--i:7">s</span></span>
-            <span class="visually-hidden">PulseAds: vídeos publicitarios con IA para locales</span>
-          </h1>
-
-          <div class="hero-side hero-in" style="--d:2">
-            <nav class="hero-index" aria-label="Índice de la página">
-              <ol>
-                <li><a href="#ejemplos"><span aria-hidden="true">01</span> Trabajos</a></li>
-                <li><a href="#servicios"><span aria-hidden="true">02</span> Servicios</a></li>
-                <li><a href="#proceso"><span aria-hidden="true">03</span> Método</a></li>
-                <li><a href="#precios"><span aria-hidden="true">04</span> Precios</a></li>
-                <li><a href="#contacto"><span aria-hidden="true">05</span> Contacto</a></li>
-              </ol>
-            </nav>
-            <p class="hero-lead">Vídeos con IA que hacen que tu local <em>se note</em>. Te preparamos una demo gratis de 10 segundos y, si te convence, seguimos.</p>
-            <div class="hero-cta">
-              <a class="btn btn-light btn-arrow" href="#contacto" data-interes="Demo gratis">Pide tu demo gratis</a>
-              <span class="sticker" aria-hidden="true">Gratis · 10 s</span>
-            </div>
+        <!-- Un anuncio y una web de muestra. js/main.js reproduce el vídeo 5 segundos sin sonido y lo para -->
+        <div class="hero-muestra hero-cards" data-speed="0.08">
+          <div class="hero-web" aria-hidden="true"><span class="hero-web-barra"><i></i><i></i><i></i></span><img src="img/portada-web-520.webp" width="520" height="325" alt=""></div>
+          <div class="hero-movil" id="hero-movil">
+            <img src="img/portada-anuncio-560.webp" srcset="img/portada-anuncio-320.webp 320w, img/portada-anuncio-560.webp 560w" sizes="(min-width: 56rem) 19rem, 13rem" width="560" height="996" alt="Anuncio de muestra de una hamburguesería inventada: «Esto da hambre»" fetchpriority="high">
+            <button type="button" class="hero-play" id="hero-play" hidden><span class="hero-play-ico" aria-hidden="true"></span><span class="hero-play-txt">Ver con sonido</span></button>
           </div>
+          <span class="sticker" aria-hidden="true">Gratis · 10 s</span>
         </div>
-
-        <ul class="hero-strip hero-in" style="--d:3" aria-label="Formatos y canales">
-          <li>Reels</li>
-          <li>TikTok</li>
-          <li>Historias</li>
-          <li>WhatsApp</li>
-          <li>YouTube</li>
-          <li>Pantallas en tienda</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ EL ESTUDIO ============ -->
-    <section class="section theme-light" id="estudio" aria-labelledby="estudio-titulo">
-      <div class="container">
-        <div class="split reveal">
-          <h2 class="label" id="estudio-titulo">El estudio</h2>
-          <div>
-            <p class="statement js-highlight">PulseAds es un estudio de vídeo publicitario que combina inteligencia artificial y criterio creativo para que bares, restaurantes, tiendas y negocios de barrio comuniquen con la calidad de una gran marca.</p>
-
-            <dl class="facts">
-              <div><dt>Pasos de trabajo</dt><dd data-count="4">4</dd></div>
-              <div><dt>Formatos de entrega</dt><dd data-count="3">3</dd></div>
-              <div><dt>Interlocutor por proyecto</dt><dd data-count="1">1</dd></div>
-            </dl>
-            <a class="link-arrow" href="#nosotros">Conoce al equipo</a>
-          </div>
-        </div>
-
       </div>
     </section>
 
@@ -207,7 +149,7 @@
       <div class="container">
         <header class="work-head reveal">
           <h2 id="ejemplos-titulo" class="display">Trabajo <em>seleccionado</em></h2>
-          <p class="work-lead">Cinco anuncios de muestra para negocios inventados: ritmo, detalle y un mensaje claro en pocos segundos.</p>
+          <p class="work-lead">Cinco anuncios de muestra, de 13 y 14 segundos, para negocios inventados. El tuyo llevará tu nombre, tus fotos y tus precios.</p>
         </header>
 
         <ul class="videos" id="lista-videos">
@@ -244,8 +186,8 @@
         <header class="split section-head reveal">
           <p class="label">Servicios</p>
           <div>
-            <h2 id="servicios-titulo" class="h2-light">Lo que <em>hacemos</em></h2>
-            <p class="lead">Usamos Claude y otras herramientas de inteligencia artificial para idear, escribir y producir cada vídeo. La IA nos da velocidad; la revisión y el criterio los ponemos nosotros.</p>
+            <h2 id="servicios-titulo" class="h2-light">Qué podemos hacer <em>por tu local</em></h2>
+            <p class="lead">Hacemos los vídeos con herramientas de inteligencia artificial, así no hace falta un rodaje. La idea y la revisión son nuestras.</p>
           </div>
         </header>
 
@@ -253,8 +195,8 @@
           <li class="service reveal">
             <span class="service-num" aria-hidden="true">01</span>
             <div class="service-body">
-              <h3>Vídeos promocionales</h3>
-              <p>Un vídeo corto que presenta tu local, tus productos o tu forma de trabajar, listo para publicar.</p>
+              <h3>Presenta tu local</h3>
+              <p>Un vídeo corto con lo mejor de tu negocio, listo para publicar o para la pantalla del local.</p>
               <details class="service-more">
                 <summary>Qué incluye</summary>
                 <ul class="ticks">
@@ -266,20 +208,14 @@
               </details>
             </div>
             <div class="frame frame-16x9 reveal-clip" data-speed="-0.05" aria-hidden="true">
-              <div class="mock mock-wide">
-                <span class="mock-rec"><i></i>REC</span>
-                <span class="mock-kicker">Presentación</span>
-                <span class="mock-title">Tu local,<br>en vídeo</span>
-                <span class="mock-bar"><i></i></span>
-              </div>
-              <span class="frame-tag">16:9</span>
+              <img src="img/servicio-promo.webp" width="640" height="360" loading="lazy" alt="">
             </div>
           </li>
           <li class="service reveal">
             <span class="service-num" aria-hidden="true">02</span>
             <div class="service-body">
-              <h3>Campañas para redes sociales</h3>
-              <p>Una serie de vídeos con un estilo común para que tu marca se reconozca en cada publicación.</p>
+              <h3>Mantén vivas tus redes</h3>
+              <p>Varios vídeos con el mismo estilo, para publicar todo el mes sin pensar qué subir.</p>
               <details class="service-more">
                 <summary>Qué incluye</summary>
                 <ul class="ticks">
@@ -291,20 +227,14 @@
               </details>
             </div>
             <div class="frame frame-9x16 reveal-clip" data-speed="-0.08" aria-hidden="true">
-              <div class="mock mock-story">
-                <span class="mock-segs"><i></i><i></i><i></i></span>
-                <span class="mock-kicker">Nueva temporada</span>
-                <span class="mock-title">Algo nuevo te espera</span>
-                <span class="mock-chip">Ver más</span>
-              </div>
-              <span class="frame-tag">9:16</span>
+              <img src="img/servicio-redes.webp" width="260" height="462" loading="lazy" alt="">
             </div>
           </li>
           <li class="service reveal">
             <span class="service-num" aria-hidden="true">03</span>
             <div class="service-body">
-              <h3>Anuncios para ofertas y eventos</h3>
-              <p>Piezas ágiles para dar a conocer algo con fecha: una promoción, un menú especial o una inauguración.</p>
+              <h3>Anuncia algo con fecha</h3>
+              <p>Una promoción, un menú especial, las rebajas o una tarjeta regalo para Reyes.</p>
               <details class="service-more">
                 <summary>Qué incluye</summary>
                 <ul class="ticks">
@@ -316,40 +246,86 @@
               </details>
             </div>
             <div class="frame frame-1x1 reveal-clip" data-speed="-0.05" aria-hidden="true">
-              <div class="mock mock-square">
-                <span class="mock-kicker">Este sábado</span>
-                <span class="mock-title">Evento<br>especial</span>
-                <span class="mock-badge">Te esperamos</span>
-              </div>
-              <span class="frame-tag">1:1</span>
+              <img src="img/servicio-ofertas.webp" width="340" height="340" loading="lazy" alt="">
             </div>
           </li>
           <li class="service reveal">
             <span class="service-num" aria-hidden="true">04</span>
             <div class="service-body">
-              <h3>Packs para locales</h3>
-              <p>Varios vídeos pensados juntos para cubrir un mes o una temporada, adaptados a tu negocio.</p>
+              <h3>Webs para locales</h3>
+              <p>Una página con tu dominio, tu carta o tus precios y un botón para que te escriban.</p>
               <details class="service-more">
                 <summary>Qué incluye</summary>
                 <ul class="ticks">
-                  <li>Planificación de las piezas en conjunto</li>
-                  <li>Cobertura de un mes o una temporada</li>
-                  <li>Todos los formatos que necesites</li>
-                  <li>Presupuesto a medida</li>
-              </ul>
+                  <li>Diseño propio, pensado para el móvil</li>
+                  <li>Dominio y alojamiento el primer año</li>
+                  <li>WhatsApp, llamada y cómo llegar</li>
+                  <li><a href="#webs">Ver webs de ejemplo</a></li>
+                </ul>
               </details>
             </div>
-            <div class="frame frame-pack reveal-clip" data-speed="-0.06" aria-hidden="true">
-              <div class="mock-pack">
-                <span class="mock-mini"><b>Semana 1</b></span>
-                <span class="mock-mini"><b>Semana 2</b></span>
-                <span class="mock-mini"><b>Semana 3</b></span>
-                <span class="mock-mini"><b>Semana 4</b></span>
-              </div>
-              <span class="frame-tag">Pack mensual</span>
+            <div class="frame frame-16x9 reveal-clip" data-speed="-0.06" aria-hidden="true">
+              <img src="img/web-cafeteria.webp" width="1000" height="625" loading="lazy" alt="">
             </div>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <!-- ============ WEBS ============ -->
+    <!-- Las webs de muestra están en muestras/. Su precio también está en Precios, en la pregunta «¿Cuánto cuesta?» y en condiciones.html. -->
+    <section class="section theme-light" id="webs" aria-labelledby="webs-titulo">
+      <div class="container">
+        <header class="split section-head reveal">
+          <p class="label">Webs</p>
+          <div>
+            <h2 id="webs-titulo" class="h2-light">Una web que trabaja <em>cuando cierras</em></h2>
+            <p class="lead">Quien te busca ve tus precios, tu horario y cómo llegar, y te escribe con un toque. Nos ocupamos del diseño, del dominio y de publicarla.</p>
+          </div>
+        </header>
+
+        <ul class="webs-lista">
+          <li class="web-muestra reveal">
+            <a href="muestras/cafeteria/index.html">
+              <span class="web-marco"><img class="web-escritorio" src="img/web-cafeteria.webp" width="1000" height="625" loading="lazy" alt=""><img class="web-movil" src="img/web-cafeteria-movil.webp" width="440" height="903" loading="lazy" alt=""></span>
+              <span class="web-nombre">Café Alba</span>
+              <span class="web-dato">Cafetería inventada. Carta por categorías y reservas.</span>
+              <span class="web-ver">Abrir la web de ejemplo</span>
+            </a>
+          </li>
+          <li class="web-muestra reveal">
+            <a href="muestras/barberia/index.html">
+              <span class="web-marco"><img class="web-escritorio" src="img/web-barberia.webp" width="1000" height="625" loading="lazy" alt=""><img class="web-movil" src="img/web-barberia-movil.webp" width="440" height="903" loading="lazy" alt=""></span>
+              <span class="web-nombre">Navaja Barber Club</span>
+              <span class="web-dato">Barbería inventada. Precios, citas y tarjeta regalo.</span>
+              <span class="web-ver">Abrir la web de ejemplo</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="web-pack reveal">
+          <div class="web-pack-precio">
+            <h3>Pack Web</h3>
+            <p class="plan-precio"><span>Desde</span> 149&nbsp;€</p>
+            <p class="plan-desc">Pago único. Con el dominio y el alojamiento del primer año.</p>
+            <a class="btn btn-light btn-arrow" href="#contacto" data-interes="Web">Quiero mi web</a>
+            <a class="btn btn-wa" data-whatsapp="Hola, me gustaría una web para mi local. ¿Me contáis cómo funciona?" hidden>Preguntar por WhatsApp</a>
+          </div>
+          <ul class="ticks">
+            <li>Una página con diseño propio, pensada para el móvil</li>
+            <li>Dominio .es o .com a tu nombre</li>
+            <li>Alojamiento rápido y conexión segura (https)</li>
+            <li>Carta o precios, fotos, horario y mapa</li>
+            <li>Botones de WhatsApp, llamada y cómo llegar</li>
+            <li>2 rondas de cambios</li>
+          </ul>
+          <div class="web-pack-mas">
+            <h4>Mantenimiento, desde 29&nbsp;€ al mes</h4>
+            <p>Opcional y sin permanencia. Renovamos el dominio y el alojamiento, y cambiamos precios, horarios, textos y fotos cuando lo pidas.</p>
+            <h4>¿Necesitas algo más grande?</h4>
+            <p>Varias páginas, reservas en línea o tienda: te damos un presupuesto cerrado.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -359,8 +335,8 @@
         <header class="split section-head reveal">
           <p class="label">Método</p>
           <div>
-            <h2 id="proceso-titulo" class="h2-light">Nuestro <em>método</em></h2>
-            <p class="lead">Un proceso transparente, de la primera conversación a la entrega, para que sepas en todo momento en qué punto está tu vídeo.</p>
+            <h2 id="proceso-titulo" class="h2-light">Tú lo cuentas, <em>nosotros lo hacemos</em></h2>
+            <p class="lead">Cuatro pasos, por WhatsApp o en tu local. Antes de empezar sabes el precio y la fecha de entrega.</p>
           </div>
         </header>
 
@@ -368,22 +344,22 @@
           <li class="step reveal">
             <span class="step-num" aria-hidden="true">01</span>
             <h3>Escuchar</h3>
-            <p>Reunión inicial (<span lang="en">briefing</span>): qué vendes, a quién te diriges, qué quieres anunciar y dónde lo vas a publicar.</p>
+            <p>Nos cuentas qué vendes, qué quieres anunciar y dónde lo vas a publicar. Con unas fotos del móvil nos vale.</p>
           </li>
           <li class="step reveal">
             <span class="step-num" aria-hidden="true">02</span>
             <h3>Crear</h3>
-            <p>Escribimos el guion, generamos imágenes y voz y montamos el vídeo con herramientas de IA, siempre con el estilo de tu marca.</p>
+            <p>Escribimos el guion, creamos las imágenes y lo montamos con herramientas de IA, con el estilo de tu negocio.</p>
           </li>
           <li class="step reveal">
             <span class="step-num" aria-hidden="true">03</span>
             <h3>Revisar</h3>
-            <p>Te enseñamos el vídeo y ajustamos lo que haga falta: textos, ritmo, música o colores.</p>
+            <p>Te lo enseñamos y ajustamos lo que haga falta: textos, ritmo, música o colores.</p>
           </li>
           <li class="step reveal">
             <span class="step-num" aria-hidden="true">04</span>
             <h3>Entregar</h3>
-            <p>Recibes los archivos finales en los formatos de cada red, con subtítulos, listos para subir.</p>
+            <p>Recibes los vídeos listos para subir a cada red, o tu web ya publicada.</p>
           </li>
         </ol>
 
@@ -451,19 +427,10 @@
           <button type="button" class="carrusel-btn" data-dir="1" aria-label="Pack siguiente">→</button>
         </div>
 
-        <!-- Pack Web: enseña la web de muestra de muestras/barberia/ -->
-        <div class="pack-web reveal">
-          <a class="pack-web-foto" href="muestras/barberia/index.html" tabindex="-1" aria-hidden="true"><img src="img/muestra-web-barberia.webp" width="390" height="844" loading="lazy" alt=""></a>
-          <div class="pack-web-texto">
-            <h3>¿Tu local no tiene web?</h3>
-            <p class="plan-precio"><span>Desde</span> 149&nbsp;€</p>
-            <p class="plan-desc">Una página con tus precios, tu horario y un botón para que te escriban o te llamen desde el móvil.</p>
-            <ul class="ticks"><li>Pensada primero para el móvil</li><li>Botones de WhatsApp, llamada y cómo llegar</li><li>2 rondas de cambios</li><li>Mantenimiento opcional desde 29&nbsp;€ al mes</li></ul>
-            <div class="pack-web-botones">
-              <a class="btn btn-solid btn-arrow" href="#contacto" data-interes="Web de una página">Quiero mi web</a>
-              <a class="btn pack-web-ver" href="muestras/barberia/index.html">Ver una web de ejemplo</a>
-            </div>
-          </div>
+        <!-- Pack Web: aquí solo el precio; el detalle está en la sección Webs -->
+        <div class="web-tira reveal">
+          <p><strong>Pack Web, desde 149&nbsp;€.</strong> Diseño, dominio y alojamiento del primer año.</p>
+          <a class="link-arrow" href="#webs">Ver qué incluye</a>
         </div>
 
         <div class="lanzamiento reveal">
@@ -478,20 +445,20 @@
     <section class="section theme-light" id="locales" aria-labelledby="locales-titulo">
       <div class="container">
         <header class="split section-head reveal">
-          <p class="label">Para quién</p>
+          <p class="label">Ideas</p>
           <div>
-            <h2 id="locales-titulo" class="h2-light">Comercio y hostelería <em>de barrio</em></h2>
-            <p class="lead">Si tienes un local abierto al público y quieres que más gente lo conozca, podemos ayudarte.</p>
+            <h2 id="locales-titulo" class="h2-light">Qué puede anunciar <em>tu local</em></h2>
+            <p class="lead">Si no sabes por dónde empezar, estas son algunas ideas.</p>
           </div>
         </header>
 
         <ul class="sectors">
-          <li class="sector reveal"><h3>Restaurantes</h3><p>Menús del día, platos nuevos y reservas.</p></li>
-          <li class="sector reveal"><h3>Bares y cafeterías</h3><p><i lang="en">Happy hours</i>, partidos y desayunos.</p></li>
-          <li class="sector reveal"><h3>Comercio local</h3><p>Novedades, rebajas y temporadas.</p></li>
-          <li class="sector reveal"><h3>Peluquerías y estética</h3><p>Servicios, cambios de <i lang="en">look</i> y citas.</p></li>
-          <li class="sector reveal"><h3>Gimnasios y deporte</h3><p>Clases, matrículas y retos.</p></li>
-          <li class="sector reveal"><h3>Ocio y eventos</h3><p>Conciertos, fiestas e inauguraciones.</p></li>
+          <li class="sector reveal"><h3>Restaurantes</h3><p>El menú del día, un plato nuevo o las cenas de grupo.</p></li>
+          <li class="sector reveal"><h3>Bares y cafeterías</h3><p>Los desayunos, el aperitivo o la noche de partido.</p></li>
+          <li class="sector reveal"><h3>Comercio local</h3><p>Las rebajas, la nueva temporada o una apertura.</p></li>
+          <li class="sector reveal"><h3>Peluquerías y estética</h3><p>Una tarjeta regalo, un tratamiento o las horas libres.</p></li>
+          <li class="sector reveal"><h3>Gimnasios y deporte</h3><p>Las altas de enero, una clase nueva o un día de prueba.</p></li>
+          <li class="sector reveal"><h3>Ocio y eventos</h3><p>Un concierto, una fiesta o una inauguración.</p></li>
         </ul>
       </div>
     </section>
@@ -502,14 +469,8 @@
         <header class="split section-head reveal">
           <p class="label">Equipo</p>
           <div>
-            <h2 id="nosotros-titulo" class="h2-light">Tecnología y <em>criterio creativo</em> al servicio de tu negocio</h2>
-            <p class="lead">PulseAds nace de la mano de Christian Gómez Moreno y César Iglesias con un objetivo claro: que cualquier comercio local tenga una imagen profesional en vídeo.</p>
-            <p class="body-muted">Combinamos herramientas de inteligencia artificial actuales con un proceso de trabajo cuidadoso: escuchamos lo que necesitas, te proponemos una idea a medida y revisamos personalmente cada vídeo antes de entregarlo. Plazos claros, comunicación directa y un interlocutor que conoce tu proyecto de principio a fin.</p>
-            <ul class="values" aria-label="Lo que nos define">
-              <li>Atención personalizada</li>
-              <li>Mejora continua</li>
-              <li>Calidad en cada entrega</li>
-            </ul>
+            <h2 id="nosotros-titulo" class="h2-light">Dos personas y <em>trato directo</em></h2>
+            <p class="statement js-highlight">Somos Christian y César. Hablas con nosotros de principio a fin: preparamos la idea, hacemos el vídeo o la web y revisamos cada detalle antes de enseñártelo.</p>
           </div>
         </header>
 
@@ -518,13 +479,13 @@
             <span class="avatar" aria-hidden="true">CG</span>
             <h3>Christian Gómez Moreno</h3>
             <p class="person-role">Cofundador</p>
-            <p>Antes de proponer nada, se asegura de entender cada negocio: qué lo hace diferente, a quién quiere llegar y qué mensaje funcionará mejor en vídeo. Para él, un buen anuncio se mide en clientes que cruzan la puerta.</p>
+            <p>Escucha qué quieres vender y a quién, y lo convierte en la idea del anuncio.</p>
           </li>
           <li class="person reveal">
             <span class="avatar" aria-hidden="true">CI</span>
             <h3>César Iglesias</h3>
             <p class="person-role">Cofundador</p>
-            <p>Cuida que cada pieza esté a la altura: el ritmo, el mensaje y el acabado. Exigente con los detalles, revisa cada vídeo hasta que está listo para captar la atención desde el primer segundo.</p>
+            <p>Cuida el ritmo, el mensaje y el acabado, y revisa cada pieza antes de entregarla.</p>
           </li>
         </ul>
       </div>
@@ -535,8 +496,8 @@
       <div class="container faq-grid">
         <header class="faq-head reveal">
           <p class="label">Preguntas frecuentes</p>
-          <h2 id="faq-titulo" class="h2-light">Preguntas y <em>respuestas</em></h2>
-          <p class="body-muted">Lo que conviene saber antes de empezar a trabajar juntos.</p>
+          <h2 id="faq-titulo" class="h2-light">Antes de <em>empezar</em></h2>
+          <p class="body-muted">Si te queda alguna duda, escríbenos y te contestamos.</p>
           <a class="link-arrow" href="#contacto">Envíanos tu pregunta</a>
         </header>
 
@@ -551,7 +512,7 @@
           </details>
           <details class="faq-item">
             <summary><span class="faq-num" aria-hidden="true">03</span>¿Cuánto cuesta?</summary>
-            <div class="faq-body"><p>La demo es gratis. Después tienes tres packs: Básico desde 49&nbsp;€, Redes desde 149&nbsp;€ y Mensual desde 249&nbsp;€ al mes. Si lo que necesitas es una web, la hacemos desde 149&nbsp;€. Impuestos no incluidos.</p><p>El precio final depende del número de vídeos, su duración y lo elaborada que sea cada pieza. Siempre recibirás un presupuesto cerrado antes de empezar.</p></div>
+            <div class="faq-body"><p>La demo es gratis. Después tienes tres packs de vídeo: Básico desde 49&nbsp;€, Redes desde 149&nbsp;€ y Mensual desde 249&nbsp;€ al mes. La web, desde 149&nbsp;€ con el dominio y el alojamiento del primer año. Impuestos no incluidos.</p><p>El precio final depende del número de vídeos, su duración y lo elaborada que sea cada pieza. Siempre recibirás un presupuesto cerrado antes de empezar.</p></div>
           </details>
           <details class="faq-item">
             <summary><span class="faq-num" aria-hidden="true">04</span>¿Los vídeos están hechos solo con IA?</summary>
@@ -570,7 +531,11 @@
             <div class="faq-body"><p>Sí. Solo usamos recursos cuya licencia permite el uso comercial, y en la entrega te indicamos el origen de cada uno.</p></div>
           </details>
           <details class="faq-item">
-            <summary><span class="faq-num" aria-hidden="true">08</span>¿La demo es gratis de verdad?</summary>
+            <summary><span class="faq-num" aria-hidden="true">08</span>¿De quién son el dominio y la web?</summary>
+            <div class="faq-body"><p>Tuyos. El dominio se registra a tu nombre y está incluido el primer año, igual que el alojamiento. Después puedes seguir con nuestro mantenimiento, desde 29&nbsp;€ al mes, o llevarte la web a otro sitio sin coste.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-num" aria-hidden="true">09</span>¿La demo es gratis de verdad?</summary>
             <div class="faq-body"><p>Sí. Te preparamos un vídeo de unos 10 segundos sin pago ni obligación de contratar. Si no te convence, no pagas nada. Hay una demo por negocio y sirve para valorar nuestro trabajo: para publicarla hay que contratar un pack.</p></div>
           </details>
         </div>
@@ -584,7 +549,7 @@
         <header class="contact-head reveal">
           <p class="label">Contacto</p>
           <h2 id="contacto-titulo" class="display display-left">Hagamos que tu local <em>se note.</em></h2>
-          <p class="lead">Cuéntanos qué quieres anunciar y te prepararemos una demo gratis de 10 segundos, sin compromiso.</p>
+          <p class="lead">Cuéntanos qué quieres anunciar y te preparamos una demo gratis de 10 segundos. Si necesitas una web, te mandamos un presupuesto cerrado.</p>
           <!-- Email de contacto: si cambia, cámbialo también en js/main.js (CONTACT_EMAIL). -->
           <p class="contact-mail">También puedes escribirnos a <a href="mailto:ceigiggm@gmail.com">ceigiggm@gmail.com</a>.</p>
           <p class="contact-wa"><a class="btn btn-wa" data-whatsapp hidden>Escríbenos por WhatsApp</a></p>
@@ -612,9 +577,15 @@
 
           <!-- Lo que ha pedido (demo o pack): lo rellenan los botones de la página -->
           <input type="hidden" id="interes" name="interes" value="Demo gratis">
-          <p class="form-interes" id="form-interes" hidden></p>
-
           <p class="form-note">Todos los campos son obligatorios.</p>
+
+          <fieldset class="opciones">
+            <legend>¿Qué necesitas?</legend>
+            <label><input type="radio" name="tipo" value="Demo gratis" checked><span>Un vídeo</span></label>
+            <label><input type="radio" name="tipo" value="Web"><span>Una web</span></label>
+            <label><input type="radio" name="tipo" value="Vídeo y web"><span>Las dos cosas</span></label>
+          </fieldset>
+          <p class="form-interes" id="form-interes" hidden></p>
 
           <div class="field-row">
             <div class="field">
@@ -638,8 +609,8 @@
           </div>
 
           <div class="field">
-            <label for="mensaje">¿Qué quieres anunciar?</label>
-            <p class="field-hint" id="mensaje-hint">Una oferta, un evento, la presentación de tu local… Cuantos más detalles nos des, más precisa será nuestra propuesta.</p>
+            <label for="mensaje">Cuéntanos tu idea</label>
+            <p class="field-hint" id="mensaje-hint">Una oferta, un evento, tu carta, una web nueva… Con un par de frases nos vale.</p>
             <textarea id="mensaje" name="mensaje" rows="4" required aria-describedby="mensaje-hint mensaje-error"></textarea>
             <p class="field-error" id="mensaje-error" hidden></p>
           </div>
@@ -665,7 +636,7 @@
     <div class="container footer-grid">
       <div class="footer-brand">
         <a class="brand" href="#inicio"><img class="logo" src="img/brand/pulseads-horizontal-color-oscuro.svg" width="284" height="52" alt="PulseAds"></a>
-        <p>Estudio de vídeo publicitario con IA para locales y negocios de barrio.</p>
+        <p>Vídeos con IA y webs para locales y negocios de barrio. Madrid.</p>
       </div>
 
       <nav aria-label="Pie de página">
@@ -673,9 +644,10 @@
         <ul class="footer-links">
           <li><a href="#ejemplos">Trabajos</a></li>
           <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#webs">Webs</a></li>
           <li><a href="#proceso">Método</a></li>
           <li><a href="#precios">Precios</a></li>
-          <li><a href="#locales">Para quién</a></li>
+          <li><a href="#locales">Ideas para tu local</a></li>
           <li><a href="#nosotros">Equipo</a></li>
           <li><a href="#faq">Preguntas frecuentes</a></li>
           <li><a href="#contacto">Contacto</a></li>
@@ -707,7 +679,6 @@
 
     <div class="container footer-bottom">
       <p>© 2026 PulseAds · Christian Gómez Moreno y César Iglesias</p>
-      <p class="footer-note">Proyecto emprendedor en fase de lanzamiento.</p>
       <p><a class="to-top" href="#inicio">Volver arriba</a></p>
     </div>
   </footer>
@@ -720,7 +691,7 @@
   </aside>
 
   <!-- Datos de los vídeos y lógica de la página (defer: no bloquean la carga) -->
-  <script src="data/videos.js?v=84246bc014" defer></script>
-  <script src="js/main.js?v=84246bc014" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="data/videos.js?v=803b5b9c10" defer></script>
+  <script src="js/main.js?v=803b5b9c10" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

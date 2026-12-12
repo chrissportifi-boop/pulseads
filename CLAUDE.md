@@ -15,7 +15,9 @@ Los dos trabajan con su propio Claude y no programan: responde en español, en l
 - Español de España, tono profesional y cercano.
 - **No inventes** clientes, testimonios, cifras, premios ni precios.
 - Faltan el NIF y el domicilio en `aviso-legal.html` y `privacidad.html` (busca `[Sustituir]`). Nunca los inventes.
-- Los precios están en `index.html` (sección de precios y FAQ) y en `condiciones.html`: mantenlos iguales.
+- Los precios están en `index.html` (secciones Webs y Precios, y FAQ) y en `condiciones.html`: mantenlos iguales. Pack Web: 149 € con dominio y alojamiento del primer año; mantenimiento 29 €/mes (aprobados por Chris el 12-12-2026).
+- Webs de muestra en `muestras/` (Café Alba y Navaja, negocios inventados, con `noindex`). Sus capturas son `img/web-*.webp`: si cambia una muestra, rehazlas.
+- El vídeo de la portada se para solo a los 4,6 segundos (regla de los 5 segundos): no lo pongas en bucle.
 - WhatsApp: los botones se activan rellenando `WHATSAPP_NUMERO` en `js/main.js`.
 - Los vídeos de muestra son de negocios inventados (Brasa 21, Café Alba, Navaja Barber Club, Hierro Gym): su descripción debe seguir diciendo que el nombre, los precios y la dirección son de ejemplo. No uses marcas reales.
 - Si cambia el vídeo destacado, actualiza también el bloque `<noscript>` de la sección de trabajos.

@@ -144,11 +144,6 @@
 @media (prefers-reduced-motion: no-preference) {
   .hero-cards { animation: tarjetas 1.4s cubic-bezier(.2, .7, .2, 1) .5s both; }
   .intro .hero-cards { animation-delay: 1.3s; }
-  .hero-card-a, .hero-card-b { transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
-  @media (hover: hover) {
-    .hero:hover .hero-card-a { transform: rotate(-3deg) translateY(-6px); }
-    .hero:hover .hero-card-b { transform: rotate(9deg) translateY(4px); }
-  }
 }
 @keyframes tarjetas { from { opacity: 0; transform: translateY(60px) rotate(4deg); } }
 
@@ -193,6 +188,4 @@ section[tabindex="-1"]:focus { outline: none; }
 
 /* ---------- Enlaces de la portada y del menú ---------- */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .hero-index a { transition: color .25s, transform .4s cubic-bezier(.2, .7, .2, 1); }
-  .hero-index a:hover { transform: translateX(.45rem); }
 }
