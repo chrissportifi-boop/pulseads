@@ -448,12 +448,21 @@
       var v = crearHeroVideo(HERO_ENTERO);
       if (!v.paused && !heroSolo) { v.pause(); return; }
       heroSolo = false;
-      if (v.getAttribute('src') !== HERO_ENTERO) v.src = HERO_ENTERO;   // la primera vez, entero y desde el principio
+      if (v.getAttribute('src') !== HERO_ENTERO) {   // la primera vez, entero; el primer fotograma es negro y se salta
+        v.src = HERO_ENTERO;
+        v.addEventListener('loadedmetadata', function () { v.currentTime = 0.1; }, { once: true });
+      } else if (v.error) v.load();
       else if (v.ended) v.currentTime = 0;
       v.muted = false;
-      v.play();
       heroPlay.classList.add('en-marcha');
       heroTxt.textContent = 'Pausar';
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {   // sin conexión o bloqueado: el botón vuelve a su sitio
+        if (!v.paused && !v.error) return;
+        v.pause();
+        heroPlay.classList.remove('en-marcha');
+        heroTxt.textContent = 'Ver con sonido';
+      });
     });
     var ahorro = navigator.connection && navigator.connection.saveData;
     if (!reduceMotion && !ahorro) {
