@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Navaja Barber Club · Web de muestra de PulseAds</title>
+  <meta name="description" content="Web de muestra de una barbería inventada, hecha por PulseAds.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#14201C">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../fonts/bricolage-grotesque-800.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: "Bricolage Grotesque"; src: url("../../fonts/bricolage-grotesque-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+    @font-face { font-family: "Inter"; src: url("../../fonts/inter-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Inter"; src: url("../../fonts/inter-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+    :root { --verde: #14201C; --verde2: #1D2D27; --hueso: #EFE9DC; --tinta: #16130F; --laton: #D9B26A; --granate: #8C2B22; --linea: rgba(22,19,15,.18); --gutter: clamp(1.1rem, 5vw, 4rem); }
+    * { box-sizing: border-box; margin: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    body { font: 400 1.0625rem/1.55 Inter, system-ui, sans-serif; color: var(--tinta); background: var(--hueso); }
+    h1, h2, h3, .d { font-family: "Bricolage Grotesque", "Arial Black", sans-serif; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    a { color: inherit; }
+    button { font: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--laton); outline-offset: 3px; }
+    .skip { position: absolute; left: -999px; } .skip:focus { left: 1rem; top: 1rem; z-index: 20; background: #fff; padding: .6rem 1rem; }
+    .muestra { background: var(--tinta); color: #E9E3D6; font-size: .875rem; padding: .6rem var(--gutter); text-align: center; }
+    .muestra a { font-weight: 600; }
+
+    .cab { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem var(--gutter); background: var(--verde); color: var(--hueso); }
+    .cab .d { font-size: 1.35rem; text-decoration: none; }
+    .cab nav { display: none; gap: 1.75rem; }
+    .cab nav a { text-decoration: none; padding: .5rem 0; } .cab nav a:hover { color: var(--laton); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .6rem 1.5rem; border: 0; border-radius: .25rem; background: var(--laton); color: var(--tinta); font-weight: 600; text-decoration: none; transition: background .2s; }
+    .btn:hover { background: #E8C889; }
+    .btn-linea { background: none; color: var(--hueso); box-shadow: inset 0 0 0 1.5px rgba(239,233,220,.55); } .btn-linea:hover { background: rgba(239,233,220,.12); }
+    .cab .btn { min-height: 2.75rem; padding-inline: 1.1rem; }
+
+    .hero { position: relative; background: var(--verde); color: var(--hueso); display: grid; }
+    .hero-foto { height: 52vh; min-height: 19rem; } .hero-foto img { object-position: 50% 62%; }
+    .hero-txt { padding: 2rem var(--gutter) 2.75rem; }
+    h1 { font-size: clamp(3.1rem, 13vw, 7.5rem); line-height: .9; }
+    .hero p { margin: 1.1rem 0 1.6rem; max-width: 30rem; font-size: 1.15rem; color: #D8D3C5; }
+    .fila { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .estado { display: inline-flex; align-items: center; gap: .55rem; margin-bottom: 1.1rem; font-size: .95rem; }
+    .estado i { flex: none; width: .6rem; height: .6rem; border-radius: 50%; background: #E0705F; } .estado.si i { background: #79D394; }
+
+    section { padding: clamp(3.25rem, 9vw, 6.5rem) var(--gutter); }
+    h2 { font-size: clamp(2.1rem, 6.5vw, 4rem); margin-bottom: 1.75rem; }
+    .precios { display: grid; gap: 2.5rem; }
+    .carta { list-style: none; padding: 0; border-top: 2px solid var(--tinta); }
+    .carta li { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; padding: 1rem 0; border-bottom: 1px solid var(--linea); }
+    .carta b { font-size: 1.2rem; font-weight: 600; } .carta .d { font-size: 1.6rem; letter-spacing: -.02em; }
+    .carta span { color: #5B5348; font-size: .97rem; }
+    .precios figure { aspect-ratio: 4/5; max-height: 36rem; width: 100%; overflow: hidden; } .precios figure img { object-position: 60% 35%; }
+
+    .reyes { background: var(--granate); color: #FBF3E6; display: grid; gap: 2.25rem; align-items: center; }
+    .reyes h2 { margin-bottom: 1rem; } .reyes p { max-width: 32rem; margin-bottom: 1.6rem; }
+    .reyes .btn { background: #FBF3E6; } .reyes .btn:hover { background: #fff; }
+    .tarjeta { position: relative; aspect-ratio: 1.6; max-width: 27rem; width: 100%; justify-self: center; border-radius: 1rem; background: var(--verde); color: var(--hueso); padding: 1.6rem; box-shadow: 0 1.6rem 3rem rgba(40,5,0,.45); transform: rotate(-3deg); display: flex; flex-direction: column; justify-content: space-between; }
+    .tarjeta .d { font-size: 2.2rem; } .tarjeta small { display: flex; justify-content: space-between; font-size: .95rem; border-top: 1px solid rgba(239,233,220,.3); padding-top: .8rem; }
+
+    .trabajo { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; } .trabajo figure { aspect-ratio: 3/4; overflow: hidden; } .trabajo figure:first-child { grid-column: 1/-1; aspect-ratio: 5/4; }
+    .trabajo figure:first-child img { object-position: 50% 75%; }
+
+    .visita { background: var(--verde); color: var(--hueso); display: grid; gap: 2.5rem; }
+    .visita table { border-collapse: collapse; width: 100%; max-width: 26rem; } .visita th { font-weight: 400; text-align: left; } .visita td { text-align: right; font-weight: 600; } .visita th, .visita td { padding: .65rem 0; border-bottom: 1px solid rgba(239,233,220,.2); }
+    .visita { padding-bottom: calc(4.25rem + 3.25rem); }
+    .visita h3 { font-size: 1.5rem; margin-bottom: 1rem; } .visita address { font-style: normal; margin-bottom: 1.5rem; }
+    .visita tr.hoy { color: var(--laton); }
+
+    .barra { position: fixed; inset: auto 0 0; z-index: 12; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--tinta); }
+    .barra button { min-height: 4.25rem; border: 0; background: none; color: var(--hueso); font-weight: 600; font-size: .95rem; } .barra button:nth-child(2) { background: var(--laton); color: var(--tinta); }
+    .aviso { position: fixed; left: 50%; bottom: 5.5rem; transform: translate(-50%, 1rem); z-index: 15; width: min(92vw, 27rem); background: #FBF3E6; color: var(--tinta); padding: .95rem 1.2rem; border-radius: .4rem; box-shadow: 0 .8rem 2.4rem rgba(0,0,0,.4); opacity: 0; visibility: hidden; transition: .25s; }
+    .aviso.ver { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+    @media (min-width: 56rem) {
+      .visita { padding-bottom: clamp(3.25rem, 9vw, 6.5rem); } .barra { display: none; } .aviso { bottom: 2rem; }
+      .cab nav { display: flex; }
+      .hero { grid-template-columns: 1.15fr .85fr; min-height: calc(100vh - 7rem); } .hero-txt { grid-row: 1; align-self: end; padding-bottom: 4.5rem; } .hero-foto { height: auto; }
+      .precios { grid-template-columns: 1.25fr .75fr; gap: 5rem; align-items: center; }
+      .reyes, .visita { grid-template-columns: 1fr 1fr; gap: 5rem; }
+      .trabajo { grid-template-columns: 1.6fr 1fr 1fr; } .trabajo figure, .trabajo figure:first-child { grid-column: auto; aspect-ratio: auto; height: 32rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <p class="muestra">Web de muestra de un negocio inventado. <a href="../../index.html#precios">Hecha por PulseAds</a></p>
+  <header class="cab">
+    <a class="d" href="#inicio">Navaja</a>
+    <nav aria-label="Secciones"><a href="#precios">Precios</a><a href="#trabajo">Trabajo</a><a href="#visita">Dónde estamos</a></nav>
+    <button class="btn" type="button" data-aviso="Aquí tus clientes reservarían por WhatsApp con un mensaje ya escrito.">Reservar</button>
+  </header>
+
+  <main id="contenido">
+    <div class="hero" id="inicio">
+      <div class="hero-foto"><img src="img/local.webp" width="1080" height="1920" alt="Sillón de barbero de cuero en un local con luz cálida" fetchpriority="high"></div>
+      <div class="hero-txt">
+        <p class="estado" id="estado" style="margin-top:0"><i></i><span>Martes a sábado, de 10:00 a 20:00</span></p>
+        <h1>Navaja Barber Club</h1>
+        <p>Corte, degradado y barba con toalla caliente. Reserva tu hora en un minuto y entra sin esperar.</p>
+        <div class="fila">
+          <button class="btn" type="button" data-aviso="Aquí tus clientes reservarían por WhatsApp con un mensaje ya escrito.">Reservar por WhatsApp</button>
+          <a class="btn btn-linea" href="#precios">Ver precios</a>
+        </div>
+      </div>
+    </div>
+
+    <section class="precios" id="precios">
+      <div>
+        <h2>Precios claros</h2>
+        <ul class="carta">
+          <li><b>Corte</b><span class="d" style="color:inherit">14 €</span><span>A tijera o a máquina, con lavado</span></li>
+          <li><b>Degradado</b><span class="d" style="color:inherit">16 €</span><span>Alto, medio o bajo, rematado a navaja</span></li>
+          <li><b>Barba</b><span class="d" style="color:inherit">10 €</span><span>Perfilada a navaja, con toalla caliente</span></li>
+          <li><b>Corte y barba</b><span class="d" style="color:inherit">20 €</span><span>Los dos servicios en la misma cita</span></li>
+        </ul>
+      </div>
+      <figure><img src="img/barba.webp" width="760" height="1351" loading="lazy" alt="Perfilado de barba a navaja"></figure>
+    </section>
+
+    <section class="reyes" aria-labelledby="reyes-t">
+      <div>
+        <h2 id="reyes-t">Estos Reyes, regala un corte</h2>
+        <p>Pide la tarjeta por WhatsApp y recógela en el local hasta el 5 de enero. Quien la recibe elige el día.</p>
+        <button class="btn" type="button" data-aviso="Aquí tus clientes pedirían la tarjeta regalo por WhatsApp.">Pedir tarjeta regalo</button>
+      </div>
+      <div class="tarjeta" aria-hidden="true"><span class="d">Navaja</span><small><span>Corte y barba</span><span>Tarjeta regalo</span></small></div>
+    </section>
+
+    <section id="trabajo">
+      <h2>Así trabajamos</h2>
+      <div class="trabajo">
+        <figure><img src="img/local.webp" width="1080" height="1920" loading="lazy" alt="Interior de la barbería"></figure>
+        <figure><img src="img/degradado.webp" width="760" height="1351" loading="lazy" alt="Degradado recién terminado, visto por detrás"></figure>
+        <figure><img src="img/herramientas.webp" width="760" height="1351" loading="lazy" alt="Peine, tijeras y navaja sobre madera"></figure>
+      </div>
+    </section>
+
+    <section class="visita" id="visita">
+      <div>
+        <h2>Ven a vernos</h2>
+        <address>Calle Real, 12<br>Dirección de ejemplo</address>
+        <div class="fila">
+          <button class="btn" type="button" data-aviso="Aquí se abriría Google Maps con la ruta hasta tu local.">Cómo llegar</button>
+          <button class="btn btn-linea" type="button" data-aviso="Aquí el móvil llamaría directamente a tu local.">Llamar</button>
+        </div>
+      </div>
+      <div>
+        <h3>Horario</h3>
+        <table>
+          <tbody>
+            <tr data-dia="1"><th scope="row">Lunes</th><td>Cerrado</td></tr>
+            <tr data-dia="2"><th scope="row">Martes</th><td>10:00 – 20:00</td></tr>
+            <tr data-dia="3"><th scope="row">Miércoles</th><td>10:00 – 20:00</td></tr>
+            <tr data-dia="4"><th scope="row">Jueves</th><td>10:00 – 20:00</td></tr>
+            <tr data-dia="5"><th scope="row">Viernes</th><td>10:00 – 20:00</td></tr>
+            <tr data-dia="6"><th scope="row">Sábado</th><td>10:00 – 20:00</td></tr>
+            <tr data-dia="0"><th scope="row">Domingo</th><td>Cerrado</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="barra">
+    <button type="button" data-aviso="Aquí el móvil llamaría directamente a tu local.">Llamar</button>
+    <button type="button" data-aviso="Aquí tus clientes reservarían por WhatsApp con un mensaje ya escrito.">Reservar</button>
+    <button type="button" data-aviso="Aquí se abriría Google Maps con la ruta hasta tu local.">Cómo llegar</button>
+  </div>
+  <p class="aviso" id="aviso" role="status"></p>
+
+  <script>
+    (function () {
+      var aviso = document.getElementById('aviso'), reloj;
+      document.querySelectorAll('[data-aviso]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          aviso.textContent = b.getAttribute('data-aviso');
+          aviso.classList.add('ver'); clearTimeout(reloj);
+          reloj = setTimeout(function () { aviso.classList.remove('ver'); }, 4500);
+        });
+      });
+      // Abierto o cerrado según la hora de Madrid
+      var d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Madrid' })), dia = d.getDay(), h = d.getHours();
+      var abierto = dia >= 2 && dia <= 6 && h >= 10 && h < 20, e = document.getElementById('estado');
+      if (abierto) e.classList.add('si');
+      e.querySelector('span').textContent = abierto ? 'Abierto ahora, hasta las 20:00' : 'Cerrado ahora. Abrimos de martes a sábado';
+      var fila = document.querySelector('tr[data-dia="' + dia + '"]'); if (fila) fila.classList.add('hoy');
+    })();
+  </script>
+</body>
+</html>

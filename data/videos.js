@@ -45,6 +45,29 @@ window.PULSEADS_VIDEOS = [
       "10–14 s · Cierre con el logotipo «Brasa 21 · Smash burgers», botón «Pide ya», «Recogida o a domicilio», «Calle Mayor, 21 · Abierto hasta las 00:00» y la nota «Negocio ficticio · Anuncio de muestra hecho por PulseAds». Golpe grave final."
   },
   {
+    titulo: "Tarjeta regalo de Reyes para una barbería",
+    categoria: "Campaña de temporada · Barbería",
+    resumen: "Una campaña de Navidad: regalar un corte en vez de calcetines.",
+    anio: "2026",
+    descripcion: "Anuncio de temporada para vender tarjetas regalo antes de Reyes: un gancho con humor, la idea, la tarjeta con su precio y una fecha límite. El mismo formato sirve para rebajas, San Valentín o el Día de la Madre. Negocio inventado para enseñar el estilo: el nombre, los precios y la dirección son de ejemplo.",
+    archivo: "videos/barberia-reyes.mp4",
+    poster: "img/videos/barberia-reyes.webp",
+    formato: "vertical",
+    destacado: false,
+    ficha: [
+      ["Formato", "Vertical 9:16"],
+      ["Duración", "13 segundos"],
+      ["Producción", "Imágenes con IA, montaje y música propios"]
+    ],
+    subtitulos: "videos/barberia-reyes.vtt",
+    transcripcion:
+      "Vídeo sin voz, con música hip hop clásica y efectos de barrido en cada corte.\n" +
+      "0–3 s · Un sillón de barbero vacío en una barbería con luz cálida. Texto, palabra a palabra: «¿Otra vez calcetines por Reyes?».\n" +
+      "3–5 s · Perfil de un hombre con barba y una navaja. Textos: «Este año regala» y «un buen corte».\n" +
+      "5–8 s · Fondo granate con estrellas doradas. Texto «Tarjeta regalo», una tarjeta negra con un lazo rojo y el nombre «Navaja · Barber Club», y debajo «corte + barba, 20 €».\n" +
+      "8–13 s · Cierre en negro y dorado con «Hasta el 5 de enero», el logotipo «Navaja · Barber Club», «La pides hoy por WhatsApp y la recoges en el local», el botón «Pide la tuya», «Calle Real, 12» y la nota «Negocio ficticio · Anuncio de muestra hecho por PulseAds»."
+  },
+  {
     titulo: "Desayunos para una cafetería",
     categoria: "Hostelería · Cafetería",
     resumen: "Café, bollería y tostadas, con el precio del desayuno al final.",

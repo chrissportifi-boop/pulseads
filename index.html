@@ -34,10 +34,10 @@
   <link rel="preload" href="fonts/bricolage-grotesque-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-300.woff2" as="font" type="font/woff2" crossorigin>
   <!-- ?v= lo actualiza solo «npm run version» (carpeta tools): evita que el navegador use archivos antiguos -->
-  <link rel="stylesheet" href="css/base.css?v=cad8ce0348">
-  <link rel="stylesheet" href="css/secciones.css?v=cad8ce0348">
-  <link rel="stylesheet" href="css/portada.css?v=cad8ce0348">
-  <link rel="stylesheet" href="css/animaciones.css?v=cad8ce0348">
+  <link rel="stylesheet" href="css/base.css?v=84246bc014">
+  <link rel="stylesheet" href="css/secciones.css?v=84246bc014">
+  <link rel="stylesheet" href="css/portada.css?v=84246bc014">
+  <link rel="stylesheet" href="css/animaciones.css?v=84246bc014">
 
   <!-- Marca que hay JavaScript para activar menú móvil y animaciones (sin JS todo sigue visible) -->
   <script>
@@ -207,7 +207,7 @@
       <div class="container">
         <header class="work-head reveal">
           <h2 id="ejemplos-titulo" class="display">Trabajo <em>seleccionado</em></h2>
-          <p class="work-lead">Cuatro anuncios de muestra para negocios inventados: ritmo, detalle y un mensaje claro en pocos segundos.</p>
+          <p class="work-lead">Cinco anuncios de muestra para negocios inventados: ritmo, detalle y un mensaje claro en pocos segundos.</p>
         </header>
 
         <ul class="videos" id="lista-videos">
@@ -216,7 +216,7 @@
         <!-- Flechas del carrusel (solo en móvil; las activa js/main.js) -->
         <div class="carrusel-nav" data-para="lista-videos" hidden>
           <button type="button" class="carrusel-btn" data-dir="-1" aria-label="Vídeo anterior">←</button>
-          <p class="carrusel-count"><span class="carrusel-now">1</span> / <span class="carrusel-total">4</span></p>
+          <p class="carrusel-count"><span class="carrusel-now">1</span> / <span class="carrusel-total">5</span></p>
           <button type="button" class="carrusel-btn" data-dir="1" aria-label="Vídeo siguiente">→</button>
         </div>
         <!-- Sin JavaScript: versión básica del trabajo destacado (si cambiáis el vídeo, actualizadlo también aquí) -->
@@ -451,9 +451,24 @@
           <button type="button" class="carrusel-btn" data-dir="1" aria-label="Pack siguiente">→</button>
         </div>
 
+        <!-- Pack Web: enseña la web de muestra de muestras/barberia/ -->
+        <div class="pack-web reveal">
+          <a class="pack-web-foto" href="muestras/barberia/index.html" tabindex="-1" aria-hidden="true"><img src="img/muestra-web-barberia.webp" width="390" height="844" loading="lazy" alt=""></a>
+          <div class="pack-web-texto">
+            <h3>¿Tu local no tiene web?</h3>
+            <p class="plan-precio"><span>Desde</span> 149&nbsp;€</p>
+            <p class="plan-desc">Una página con tus precios, tu horario y un botón para que te escriban o te llamen desde el móvil.</p>
+            <ul class="ticks"><li>Pensada primero para el móvil</li><li>Botones de WhatsApp, llamada y cómo llegar</li><li>2 rondas de cambios</li><li>Mantenimiento opcional desde 29&nbsp;€ al mes</li></ul>
+            <div class="pack-web-botones">
+              <a class="btn btn-solid btn-arrow" href="#contacto" data-interes="Web de una página">Quiero mi web</a>
+              <a class="btn pack-web-ver" href="muestras/barberia/index.html">Ver una web de ejemplo</a>
+            </div>
+          </div>
+        </div>
+
         <div class="lanzamiento reveal">
           <span class="sticker" aria-hidden="true">−30&nbsp;%</span>
-          <p class="lanzamiento-texto"><strong>Oferta de lanzamiento:</strong> los 3 primeros negocios tienen un 30&nbsp;% de descuento en su primer pack, a cambio de su opinión y de permiso para enseñar el vídeo.</p>
+          <p class="lanzamiento-texto"><strong>Oferta de lanzamiento:</strong> los 3 primeros negocios tienen un 30&nbsp;% de descuento en su primer pack, a cambio de su opinión y de permiso para enseñar el trabajo.</p>
         </div>
         <p class="plan-nota">Precios orientativos, impuestos no incluidos. Antes de empezar recibirás un presupuesto cerrado. Consulta las <a href="condiciones.html">condiciones de contratación</a>.</p>
       </div>
@@ -536,7 +551,7 @@
           </details>
           <details class="faq-item">
             <summary><span class="faq-num" aria-hidden="true">03</span>¿Cuánto cuesta?</summary>
-            <div class="faq-body"><p>La demo es gratis. Después tienes tres packs: Básico desde 49&nbsp;€, Redes desde 149&nbsp;€ y Mensual desde 249&nbsp;€ al mes, impuestos no incluidos.</p><p>El precio final depende del número de vídeos, su duración y lo elaborada que sea cada pieza. Siempre recibirás un presupuesto cerrado antes de empezar.</p></div>
+            <div class="faq-body"><p>La demo es gratis. Después tienes tres packs: Básico desde 49&nbsp;€, Redes desde 149&nbsp;€ y Mensual desde 249&nbsp;€ al mes. Si lo que necesitas es una web, la hacemos desde 149&nbsp;€. Impuestos no incluidos.</p><p>El precio final depende del número de vídeos, su duración y lo elaborada que sea cada pieza. Siempre recibirás un presupuesto cerrado antes de empezar.</p></div>
           </details>
           <details class="faq-item">
             <summary><span class="faq-num" aria-hidden="true">04</span>¿Los vídeos están hechos solo con IA?</summary>
@@ -705,7 +720,7 @@
   </aside>
 
   <!-- Datos de los vídeos y lógica de la página (defer: no bloquean la carga) -->
-  <script src="data/videos.js?v=cad8ce0348" defer></script>
-  <script src="js/main.js?v=cad8ce0348" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="data/videos.js?v=84246bc014" defer></script>
+  <script src="js/main.js?v=84246bc014" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
