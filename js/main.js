@@ -413,20 +413,23 @@
 
   /* ---------- 0d. Vídeo de la portada ----------
      Se carga cuando la página ya está lista. Se reproduce solo y sin sonido un máximo de 5 segundos
-     (nunca si se pide reducir el movimiento o ahorrar datos); el botón lo pone entero y con sonido. */
+     (nunca si se pide reducir el movimiento o ahorrar datos); el botón lo pone entero y con sonido.
+     Para no gastar datos, lo que se reproduce solo es un recorte de 5 segundos (videos/portada-…). */
   var heroMovil = document.getElementById('hero-movil');
   var heroPlay = document.getElementById('hero-play');
   if (heroMovil && heroPlay) {
     var heroTxt = heroPlay.querySelector('.hero-play-txt');
     var heroVideo = null, heroSolo = false;
-    var crearHeroVideo = function () {
+    var HERO_ENTERO = 'videos/hamburgueseria-brasa21.mp4', HERO_CORTO = 'videos/portada-hamburgueseria.mp4';
+    var crearHeroVideo = function (src) {
       if (heroVideo) return heroVideo;
       heroVideo = document.createElement('video');
       heroVideo.playsInline = true;
       heroVideo.setAttribute('playsinline', '');
       heroVideo.setAttribute('aria-label', 'Vídeo: anuncio de muestra de una hamburguesería');
       heroVideo.preload = 'auto';
-      heroVideo.src = 'videos/hamburgueseria-brasa21.mp4';
+      heroVideo.poster = 'img/portada-anuncio-560.webp';
+      heroVideo.src = src;
       heroVideo.addEventListener('playing', function () { heroMovil.classList.add('con-video'); });
       heroVideo.addEventListener('timeupdate', function () {
         if (heroSolo && heroVideo.currentTime > 4.6) { heroSolo = false; heroVideo.pause(); }
@@ -442,10 +445,11 @@
     };
     heroPlay.hidden = false;
     heroPlay.addEventListener('click', function () {
-      var v = crearHeroVideo();
+      var v = crearHeroVideo(HERO_ENTERO);
       if (!v.paused && !heroSolo) { v.pause(); return; }
-      if (v.muted || v.ended) v.currentTime = 0;   // la primera vez, desde el principio
       heroSolo = false;
+      if (v.getAttribute('src') !== HERO_ENTERO) v.src = HERO_ENTERO;   // la primera vez, entero y desde el principio
+      else if (v.ended) v.currentTime = 0;
       v.muted = false;
       v.play();
       heroPlay.classList.add('en-marcha');
@@ -456,7 +460,7 @@
       var arrancar = function () {
         setTimeout(function () {
           if (heroVideo || window.scrollY > window.innerHeight) return;
-          var v = crearHeroVideo();
+          var v = crearHeroVideo(HERO_CORTO);
           v.muted = true;
           heroSolo = true;
           var p = v.play();
